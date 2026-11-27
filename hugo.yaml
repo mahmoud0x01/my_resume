@@ -24,7 +24,7 @@ languages:
     params:
       description: "Junior специалист по анализу защищённости (пентест) — тестирование на проникновение, баг-баунти, ответственное раскрытие, исследования безопасности"
       keywords: "прикладная безопасность, наступательная безопасность, инженерия безопасности, тестирование на проникновение, soc аналитик, siem, elk stack, splunk, реагирование на инциденты, облачная безопасность, aws iam, цифровая криминалистика, поиск угроз, sigma, yara, mitre attack, ответственное раскрытие, исследование безопасности, баг-баунти, Hall of Fame, Bastion CTF, AppArmor RCE, CSRF OAuth, Verisign, Linux Windows AD"
-      location: "Базируется в Египте (UTC+2) · Открыт к релокации по всему миру (удалённо и на месте) · Визовая поддержка / B2B контракт"
+      location: "Россия · ВНЖ РФ · Готов к переезду в Москву или Санкт-Петербург и к гибридному графику"
       hero:
         intro: "ОТКРЫТ К ПРЕДЛОЖЕНИЯМ · ИНЖЕНЕРИЯ БЕЗОПАСНОСТИ"
         title: "Махмуд Оуф"
@@ -267,7 +267,7 @@ params:
         - icon: fab fa-github
           url: https://github.com/mahmoud0x01
         - icon: fab fa-linkedin
-          url: https://www.linkedin.com/in/mahmoudadel0x01/
+          url: https://www.linkedin.com/in/mahmoud0x01/
         - icon: fab fa-telegram
           url: https://t.me/rdmsr
         - icon: fa fa-envelope
@@ -692,7 +692,7 @@ params:
       disableFeaturedImage: false
     socialNetworks:
       github: https://github.com/mahmoud0x01
-      linkedin: https://www.linkedin.com/in/mahmoudadel0x01/
+      linkedin: https://www.linkedin.com/in/mahmoud0x01/
       htb: https://profile.hackthebox.com/profile/01a06332-c1fc-7068-b977-afe90a591943?utm_medium=copy_url&tab=badges
       tryhackme: https://tryhackme.com/p/iamkernel
 
