@@ -2,7 +2,7 @@
 """Builds the single-column ReportLab resume PDFs (EN + RU) with a headline under the name.
 
 Usage:  python3 build_resume_pdf.py [output_dir]
-Output: MahmoudAdel_Cybersecurity_Resume.pdf and MahmoudAdel_Cybersecurity_Resume.ru.pdf
+Output: Mahmoud_Ouf_Offensive_Security_Engineer_Resume.pdf and Mahmoud_Ouf_Offensive_Security_Engineer_Resume_RU.pdf
 Layout numbers were measured from the original EN PDF (A4, 55pt side margins,
 Arial 29.5 / 17.4 / 11.7 / 11.1 pt). Sections flow across pages automatically.
 """
@@ -52,7 +52,7 @@ def register_fonts():
 
 CONTENT = {
     "en": {
-        "file": "MahmoudAdel_Cybersecurity_Resume.pdf",
+        "file": "Mahmoud_Ouf_Offensive_Security_Engineer_Resume.pdf",
         "title": "Mahmoud Ouf | Resume",
         "name": "Mahmoud Ouf",
         "headline": "Offensive Security Engineer | Penetration Testing & Red Teaming",
@@ -112,7 +112,7 @@ CONTENT = {
         "lang": "Arabic (Native) \u2022 English (C2, Proficient) \u2022 Russian (C1, Advanced)",
     },
     "ru": {
-        "file": "MahmoudAdel_Cybersecurity_Resume.ru.pdf",
+        "file": "Mahmoud_Ouf_Offensive_Security_Engineer_Resume_RU.pdf",
         "title": "Махмуд Оуф | Резюме",
         "name": "Махмуд Оуф",
         "headline": "Инженер по наступательной безопасности | Пентест и Red Teaming",

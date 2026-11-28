@@ -2,7 +2,7 @@
 {{ $githubURL := .Site.Params.footer.socialNetworks.github | default "https://github.com/mahmoud0x01" }}
 {{ $linkedinURL := .Site.Params.footer.socialNetworks.linkedin | default "https://www.linkedin.com/in/mahmoud0x01/" }}
 {{ $telegramURL := "https://t.me/rdmsr" }}
-{{ $resumeURL := "/MahmoudAdel_Cybersecurity_Resume.pdf" }}{{ if eq .Site.Language.Lang "ru" }}{{ $resumeURL = "/MahmoudAdel_Cybersecurity_Resume.ru.pdf" }}{{ end }}
+{{ $resumeURL := "/Mahmoud_Ouf_Offensive_Security_Engineer_Resume.pdf" }}{{ if eq .Site.Language.Lang "ru" }}{{ $resumeURL = "/Mahmoud_Ouf_Offensive_Security_Engineer_Resume_RU.pdf" }}{{ end }}
 {{ with .Site.Params.hero.socialLinks }}
 {{ range .fontAwesomeIcons }}
 {{ if eq .icon "fab fa-telegram" }}{{ $telegramURL = .url }}{{ end }}

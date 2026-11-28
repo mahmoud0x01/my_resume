@@ -256,7 +256,7 @@ params:
     button:
       enable: true
       name: "Resume"
-      url: /MahmoudAdel_Cybersecurity_Resume.pdf
+      url: /Mahmoud_Ouf_Offensive_Security_Engineer_Resume.pdf
       download: true
       newPage: false
     socialLinks:
