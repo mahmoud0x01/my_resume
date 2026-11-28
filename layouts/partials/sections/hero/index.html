@@ -8,7 +8,6 @@
     {{ if eq .icon "fab fa-github" }}{{ $githubURL = .url }}{{ end }}
     {{ end }}
     {{ end }}
-    {{ $locationFull := .Site.Params.location | default "Based in Egypt (UTC+2) · Open to Remote & Global Relocation · Visa Sponsorship / B2B Contract" }}
 
     {{ $resumeURL := "/MahmoudAdel_Cybersecurity_Resume.pdf" }}{{ if eq .Site.Language.Lang "ru" }}{{ $resumeURL = "/MahmoudAdel_Cybersecurity_Resume.ru.pdf" }}{{ end }}
 
@@ -145,7 +144,6 @@
             </div>
 
             <nav class="hero-micro-links" aria-label="Mahmoud Ouf profile links">
-                <span class="hero-location" aria-hidden="true"><i class="fas fa-location-dot" aria-hidden="true"></i>{{ i18n "heroLocationShort" | default "Based in Egypt (UTC+2)" }}</span>
                 <a href="{{ $linkedinURL }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 <a href="{{ $githubURL }}" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://profile.hackthebox.com/profile/01a06332-c1fc-7068-b977-afe90a591943?utm_medium=copy_url&tab=badges" target="_blank" rel="noopener noreferrer">HTB</a>

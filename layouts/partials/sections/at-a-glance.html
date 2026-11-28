@@ -8,7 +8,6 @@
     {{ if eq .icon "fab fa-github" }}{{ $githubURL = .url }}{{ end }}
     {{ end }}
     {{ end }}
-    {{ $locationFull := .Site.Params.location | default "Based in Egypt (UTC+2) · Open to Remote & Global Relocation · Visa Sponsorship / B2B Contract" }}
     <div class="recruiter-container">
         <div class="recruiter-section-heading">
             <p class="section-kicker">{{ i18n "atGlanceKicker" | default "At a glance" }}</p>
@@ -23,7 +22,6 @@
                     <h3 id="aag-role-title">{{ i18n "atGlanceRoleTitle" | default "Role" }}</h3>
                     <p class="at-a-glance-role">{{ .Site.Params.hero.subtitle | default (i18n "heroSubtitle" | default "Application Security & Offensive Security Engineer | B.Sc. Software Engineering") }}</p>
                     <p class="at-a-glance-supporting">{{ .Site.Params.hero.supportingAreas | default (i18n "heroSupportingAreas" | default "Web/API Security · Network Assessment · Linux & Systems") }}</p>
-                    <p class="at-a-glance-location"><i class="fas fa-location-dot" aria-hidden="true"></i> {{ $locationFull }}</p>
                 </section>
 
                 <!-- Core skills — 12, recruiter-priority ATS signals (web + infra + AD + cloud + detection + teaming) -->
