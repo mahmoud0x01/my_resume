@@ -73,13 +73,13 @@ CONTENT = {
         ],
         "h_exp": "Experience",
         "exp": [
+            ("Software Engineer Intern", "National Research Tomsk State University", "2025 - 2026 (1 yr)",
+             ["Delivered 2 MVPs + 12 diagrams (UML/SDLC) and used them to document system behavior and make "
+              "findings reproducible."]),
             ("Penetration Testing & Application Security Intern", "Bastion Security", "Jul 2024 - Sep 2024 (3 mos)",
              ["Conducted web cache-attack research, documenting attack conditions and impact.",
               "Completed hands-on lab exploitation challenges.",
               "Ranked Top 5/100 in internal penetration-testing and privilege-escalation CTF."]),
-            ("Software Engineer Intern", "National Research Tomsk State University", "2025 - 2026 (1 yr)",
-             ["Delivered 2 MVPs + 12 diagrams (UML/SDLC) and used them to document system behavior and make "
-              "findings reproducible."]),
         ],
         "h_edu": "Education",
         "edu": ("Tomsk State University", "B.Sc. \u2022 Software Engineering \u2022 2022 - 2026"),
@@ -101,7 +101,7 @@ CONTENT = {
             ("Bug Bounty Hall of Fame", " - Bugcrowd",
              "20+ acknowledgments via Bugcrowd (bugcrowd.com/h/mahmoud_adel). Named programs include Verisign $1,000 "
              "CSRF leading to Account Takeover (DomainScope OAuth state, Apr 2018), DigitalOcean (Apr 2019), "
-             "Pinterest & Dell (2018). Critical"),
+             "Pinterest & Dell (2018)."),
             ("Hack The Box Top 0.55% Pro Hacker", " - Hack The Box (verified badges)", None),
             ("TryHackMe Top 1%", " - TryHackMe (@iamkernel)", None),
             ("Bastion internal CTF Top 5/100", " - Bastion Security", None),
@@ -132,16 +132,16 @@ CONTENT = {
         ],
         "h_exp": "Опыт работы",
         "exp": [
+            ("Стажёр — инженер-программист", "Национальный исследовательский Томский государственный университет",
+             "2025 – 2026 (1 г.)",
+             ["Разработал 2 MVP и 12 диаграмм (UML/SDLC) и использовал их для документирования поведения системы "
+              "и воспроизводимости результатов."]),
             ("Стажёр: Тестирование на проникновение и Безопасность приложений", "Bastion Security",
              "июл. 2024 – сент. 2024 (3 мес.)",
              ["Провёл исследование атак на веб-кэш, задокументировав условия атаки и её воздействие.",
               "Выполнил практические лабораторные задания по эксплуатации уязвимостей.",
               "Занял 5-е место из 100 (Top 5/100) во внутреннем CTF по тестированию на проникновение и "
               "повышению привилегий."]),
-            ("Стажёр — инженер-программист", "Национальный исследовательский Томский государственный университет",
-             "2025 – 2026 (1 г.)",
-             ["Разработал 2 MVP и 12 диаграмм (UML/SDLC) и использовал их для документирования поведения системы "
-              "и воспроизводимости результатов."]),
         ],
         "h_edu": "Образование",
         "edu": ("Томский государственный университет", "Бакалавр \u2022 Программная инженерия \u2022 2022 – 2026"),
@@ -165,7 +165,7 @@ CONTENT = {
             ("Bug Bounty Hall of Fame", " — Bugcrowd",
              "20+ отметок через Bugcrowd (bugcrowd.com/h/mahmoud_adel). Среди программ: Verisign — $1\u00a0000 "
              "за CSRF, приведший к захвату аккаунта (OAuth state в DomainScope, апр. 2018), DigitalOcean "
-             "(апр. 2019), Pinterest и Dell (2018). Критично"),
+             "(апр. 2019), Pinterest и Dell (2018)."),
             ("Топ 0,55% Pro Hacker", " — Hack The Box (подтверждённые бейджи)", None),
             ("Топ 1%", " — TryHackMe (@iamkernel)", None),
             ("Топ 5 из 100 на внутреннем CTF", " — Bastion Security", None),
