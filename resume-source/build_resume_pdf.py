@@ -74,10 +74,9 @@ CONTENT = {
         "h_exp": "Experience",
         "exp": [
             ("Penetration Testing & Application Security Intern", "Bastion Security", "Jul 2024 - Sep 2024 (3 mos)",
-             ["Completed internship track, including company-led lectures, CTF challenges and laboratory "
-              "work on vulnerability exploitation.",
-              "Conducted a research project analyzing web application cache-attack techniques.",
-              "Ranked Top 5 of 100 in internal penetration-testing and privilege-escalation challenges."]),
+             ["Conducted web cache-attack research, documenting attack conditions and impact.",
+              "Completed hands-on lab exploitation challenges.",
+              "Ranked Top 5/100 in internal penetration-testing and privilege-escalation CTF."]),
             ("Software Engineer Intern", "National Research Tomsk State University", "2025 - 2026 (1 yr)",
              ["Delivered 2 MVPs + 12 diagrams (UML/SDLC) and used them to document system behavior and make "
               "findings reproducible."]),
@@ -91,12 +90,11 @@ CONTENT = {
             ("Cyber Threat Intelligence", " - IBM", "Issued 2023", None),
             ("Jr Penetration Tester", " - TryHackMe", "Issued 2024", None),
         ],
-        "h_labs": "Red Team training",
-        "labs_head": "Self-directed operator training",
+        "h_labs": "Red Team Training & Labs",
         "labs_sub": "2026",
         "labs": ["Completed applied assessments: web/API authorization retest report, hybrid AD + Entra ID "
                  "identity evidence analysis, purple-team detection scorecard.",
-                 "Practiced red team scoping, rules of engagement and deconfliction; assumed-breach exercise "
+                 "Red team scoping, Rules of Engagement (ROE) and deconfliction; assumed-breach exercise "
                  "design."],
         "h_honors": "Honors & awards",
         "honors": [
@@ -136,11 +134,10 @@ CONTENT = {
         "exp": [
             ("Стажёр: Тестирование на проникновение и Безопасность приложений", "Bastion Security",
              "июл. 2024 – сент. 2024 (3 мес.)",
-             ["Прошёл стажировочный трек: лекции компании, CTF-задания и лабораторные работы по "
-              "эксплуатации уязвимостей.",
-              "Провёл исследовательский проект по анализу техник атак на кэширование веб-приложений.",
-              "Занял 5-е место из 100 во внутренних соревнованиях по тестированию на проникновение и повышению "
-              "привилегий."]),
+             ["Провёл исследование атак на веб-кэш, задокументировав условия атаки и её воздействие.",
+              "Выполнил практические лабораторные задания по эксплуатации уязвимостей.",
+              "Занял 5-е место из 100 (Top 5/100) во внутреннем CTF по тестированию на проникновение и "
+              "повышению привилегий."]),
             ("Стажёр — инженер-программист", "Национальный исследовательский Томский государственный университет",
              "2025 – 2026 (1 г.)",
              ["Разработал 2 MVP и 12 диаграмм (UML/SDLC) и использовал их для документирования поведения системы "
@@ -156,13 +153,12 @@ CONTENT = {
             ("Cyber Threat Intelligence", " — IBM", "Выдан в 2023 году", None),
             ("Jr Penetration Tester", " — TryHackMe", "Выдан в 2024 году", None),
         ],
-        "h_labs": "Обучение Red Team",
-        "labs_head": "Самостоятельная подготовка оператора",
+        "h_labs": "Red Team: обучение и лаборатории",
         "labs_sub": "2026",
         "labs": ["Выполнил прикладные оценки: отчёт о повторном тестировании авторизации веб/API, анализ "
                  "доказательств гибридной идентификации (AD + Entra ID), оценочная карта покрытия детектирования "
                  "Purple Team.",
-                 "Отработал определение области работ Red Team, правила проведения (Rules of Engagement) и "
+                 "Определение области работ Red Team, правила проведения (Rules of Engagement, ROE) и "
                  "деконфликтинг; проектирование учений с допущением компрометации (assumed breach)."],
         "h_honors": "Награды и достижения",
         "honors": [
@@ -384,9 +380,7 @@ def build(lang, outdir):
     top = ensure(top, T_OFF + 20.5 + ext)
     doc.section_title(top, d["h_labs"])
     y = top + T_OFF
-    doc.text(LM, y, d["labs_head"], "B", S_H3)
-    hx = LM + pdfmetrics.stringWidth(d["labs_head"], "B", S_H3)
-    doc.text(hx, y + 0.47, " \u00b7 " + d["labs_sub"], "R", S_BODY, GREY)
+    doc.text(LM, y, d["labs_sub"], "R", S_BODY, GREY)
     last = doc.paras(y + 20.5, d["labs"], LAB_GAP)
 
     # ---------- Honors & awards ----------
