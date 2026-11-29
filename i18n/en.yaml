@@ -56,7 +56,7 @@ disclosuresTitle: "SECURITY FINDINGS & RECOGNITION"
 disclosuresDek: "Named disclosures include Verisign, DigitalOcean, Pinterest, and Dell — with 20+ aggregate acknowledgments across Bugcrowd."
 disclosuresVerisignTitle: "OAuth CSRF → Account Takeover"
 disclosuresVerisignDesc: "Missing <code>state</code> on <code>GET /connect/google</code> allowed linking an attacker Google identity to the victim’s authenticated DomainScope session → full ATO via <em>Sign in with Google</em> and persistent password set via <em>My Profile</em>."
-disclosuresVerisignMeta: 'April 2018 · OAuth · CSRF · Account Takeover · $1,000 Reward · Bug Bounty Hall of Fame'
+disclosuresVerisignMeta: 'Awarded June 14, 2019 · OAuth · CSRF · Account Takeover · $1,000 · Bug Bounty Hall of Fame'
 disclosuresDigitalOceanTitle: "Responsible Disclosure — Critical Vulnerability"
 disclosuresDigitalOceanDesc: "Validated critical vulnerability reported through DigitalOcean’s authorized bug bounty program and acknowledged in Bug Bounty Hall of Fame."
 disclosuresDigitalOceanMeta: "April 2019 · Bug Bounty · Responsible Disclosure · Bug Bounty Hall of Fame"

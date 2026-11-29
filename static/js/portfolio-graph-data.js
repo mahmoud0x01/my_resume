@@ -210,7 +210,7 @@ var PORTFOLIO_DATA = (function () {
             id: 'award-verisign', type: 'award', cat: 'award',
             name: 'Verisign HoF · $1,000', icon: 'fas fa-medal',
             subtitle: 'CSRF → ATO — Bug Bounty Hall of Fame',
-            date: 'April 2018',
+            date: 'Awarded June 14, 2019',
             content: 'CSRF in DomainScope Google OAuth linking (missing state → attacker Google linked to victim session → full ATO). Validated via proxy replay, triaged via Bugcrowd, rewarded $1,000. Evidence chain: Web Security → OWASP (Auth) → OAuth/CSRF → Verisign ATO → Disclosure.',
             relatedSkills: ['websec', 'owasp', 'vulnassess', 'burpsuite', 'netsec'],
         },

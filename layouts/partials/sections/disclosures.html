@@ -12,7 +12,7 @@
     </div>
 
     <div class="disclosures-grid">
-      <!-- Verisign — $1,000 OAuth CSRF → ATO, April 2018 -->
+      <!-- Verisign: $1,000 awarded June 14, 2019 -->
       <article class="disclosure-card disclosure-card--featured">
         <div class="disclosure-card-topline">
           <span class="disclosure-card-kicker"><i class="fa-solid fa-certificate" aria-hidden="true"></i> Verisign · DomainScope</span>
@@ -20,7 +20,7 @@
         </div>
         <h3>{{ i18n "disclosuresVerisignTitle" | default "OAuth CSRF → Account Takeover" }}</h3>
         <p>{{ i18n "disclosuresVerisignDesc" | default "Missing <code>state</code> on <code>GET /connect/google</code> allowed linking an attacker Google identity to the victim’s authenticated DomainScope session → full ATO via <em>Sign in with Google</em> and persistent password set via <em>My Profile</em>." | safeHTML }}</p>
-        <p class="disclosure-card-meta">{{ i18n "disclosuresVerisignMeta" | default "April 2018 · OAuth · CSRF · Account Takeover · Bug Bounty Hall of Fame" | safeHTML }}</p>
+        <p class="disclosure-card-meta">{{ i18n "disclosuresVerisignMeta" | default "Awarded June 14, 2019 · OAuth · CSRF · Account Takeover · Bug Bounty Hall of Fame" | safeHTML }}</p>
         <div class="disclosure-card-links">
           <a class="disclosure-card-link" href="/blogs/verisign-csrf-account-takeover-domainscope/">{{ i18n "disclosuresReadResearch" | default "Read research →" }}</a>
           <a class="disclosure-card-link" href="https://bugcrowd.com/h/mahmoud_adel" target="_blank" rel="noopener noreferrer">{{ i18n "disclosuresViewBugcrowd" | default "View Bugcrowd profile ↗" }}</a>

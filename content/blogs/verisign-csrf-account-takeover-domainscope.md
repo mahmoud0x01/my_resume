@@ -1,6 +1,6 @@
 ---
 title: "$1,000 CSRF to Full Account Takeover at Verisign (DomainScope)"
-date: 2018-04-15T10:00:00+00:00
+date: 2026-08-29T06:12:06+07:00
 draft: false
 author: "Mahmoud Ouf"
 tags: ["CSRF", "OAuth", "Account Takeover", "Bug Bounty", "Verisign", "Web Security", "Responsible Disclosure"]
@@ -14,7 +14,7 @@ toc: true
 
 ## Summary
 
-Identified and validated a Cross-Site Request Forgery (CSRF) vulnerability in the Google OAuth account linking flow of Verisign DomainScope (`domainscope.com`). The OAuth callback at `/connect/google` did not validate the `state` parameter. An attacker could force a victim's authenticated session to link the attacker's Google account to the victim's DomainScope profile, then authenticate as the victim via Google OAuth. Impact was full account takeover without needing the victim's password. Reported via Bugcrowd in April 2018 within the authorized Verisign bug bounty program, triaged and rewarded **$1,000**, and acknowledged in the Verisign Hall of Fame. Found during Bugcrowd program participation as part of authorized penetration testing.
+Identified and validated a Cross-Site Request Forgery (CSRF) vulnerability in the Google OAuth account linking flow of Verisign DomainScope (`domainscope.com`). The OAuth callback at `/connect/google` did not validate the `state` parameter. An attacker could force a victim's authenticated session to link the attacker's Google account to the victim's DomainScope profile, then authenticate as the victim via Google OAuth. Impact was full account takeover without needing the victim's password. Reported through Verisign’s authorized Bugcrowd program. Verisign awarded **$1,000 on June 14, 2019**, and the finding is acknowledged in the program’s Hall of Fame. Found during Bugcrowd program participation as part of authorized penetration testing.
 
 ## Background — OAuth Linking Flow in DomainScope
 
@@ -126,21 +126,21 @@ Validated impact was full account takeover at the application layer:
 
 The finding was reported as a validated CSRF-to-account-takeover in the OAuth account linking flow. No critical or zero-day terminology was used in the original report; the issue was triaged as a rewarded vulnerability.
 
-## Reward & Timeline — $1,000 via Bugcrowd, Hall of Fame April 2018
+## Bugcrowd reward and timeline
 
 - **Program:** Verisign bug bounty via Bugcrowd (authorized testing only).
 - **Discovery approach:** Found during Bugcrowd program participation while assessing OAuth flows with manual proxy interception.
-- **Report date:** April 2018 (Hall of Fame date per awards data; matches disclosure timeline).
-- **Triaged and rewarded:** Validated, triaged, and rewarded **$1,000** through Bugcrowd.
-- **Recognition:** Acknowledged in Verisign Hall of Fame, April 2018.
+- **Triage and award:** Bugcrowd triaged the report and Verisign awarded **$1,000 on June 14, 2019**.
+- **Resolution:** Verisign marked the report resolved on **June 24, 2019**.
+- **Recognition:** The Verisign program appears in the Hall of Fame section of the public Bugcrowd profile.
 - **Profile:** Reported findings and recognitions are listed on the Bugcrowd researcher profile: [https://bugcrowd.com/h/mahmoud_adel](https://bugcrowd.com/h/mahmoud_adel).
 
 <figure class="verisign-reward-figure" style="margin:1.5rem 0;">
   <img src="/images/verisign-csrf-reward.png" alt="Bugcrowd reward and triage — Verisign CSRF $1,000 — DomainScope" loading="lazy" decoding="async" style="width:100%; max-width:100%; border:1px solid var(--recruiter-border, #e5e7eb); border-radius:0.85rem; box-shadow:0 12px 30px rgba(15,23,42,0.08);">
-  <figcaption style="margin-top:0.6rem; color:var(--recruiter-muted); font-size:0.78rem; text-align:center;">Bugcrowd triage and reward confirmation — Verisign DomainScope CSRF → account takeover ($1,000) — HoF April 2018</figcaption>
+  <figcaption style="margin-top:0.6rem; color:var(--recruiter-muted); font-size:0.78rem; text-align:center;">Bugcrowd triage and reward confirmation — Verisign DomainScope CSRF → account takeover ($1,000 awarded June 14, 2019)</figcaption>
 </figure>
 
-No fix date is asserted here beyond what was publicly acknowledged. The report was triaged and rewarded; patch verification, if any, would have been handled through the program.
+The record shows when Verisign marked the report resolved. The patch deployment date remains unverified.
 
 ## Mitigation — Validate OAuth state Parameter
 
@@ -191,7 +191,7 @@ For penetration testing of similar flows, always test linking, unlinking, and re
 3. **The `state` parameter is a session-bound CSRF token.** Treat it as such: random, unpredictable, bound to the initiating session, verified exactly, and single-use. `SameSite` cookies help but do not replace `state` validation.
 4. **State-changing GETs amplify CSRF.** The callback used `GET`. Any GET that changes account linkage should either be POST with a CSRF token or be protected by the OAuth `state` check. Prefer POST for linking completion where possible.
 5. **Minimize SEO noise, maximize signal.** This finding used precise keywords — CSRF, OAuth, State Parameter, Google OAuth, Verisign, DomainScope, Account Takeover, Bug Bounty, Responsible Disclosure — in the report, description, and headings. Clear reproduction steps with redacted artifacts accelerate triage.
-6. **Report only what was validated.** No CVSS was assigned by the program at the time; no patch timeline is claimed beyond triage and reward. Keeping the timeline to what was documented (reported April 2018, $1,000, HoF) preserves accuracy for future review.
+6. **Report only what was validated.** The record shows the award on June 14, 2019 and the resolution on June 24, 2019. The original submission date and patch deployment date remain unverified.
 
 ## Disclaimer — Responsible Disclosure
 
