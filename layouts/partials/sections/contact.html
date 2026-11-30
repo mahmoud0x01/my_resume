@@ -3,6 +3,7 @@
 {{ $linkedinURL := .Site.Params.footer.socialNetworks.linkedin | default "https://www.linkedin.com/in/mahmoud0x01/" }}
 {{ $telegramURL := "https://t.me/rdmsr" }}
 {{ $resumeURL := "/Mahmoud_Ouf_Offensive_Security_Engineer_Resume.pdf" }}{{ if eq .Site.Language.Lang "ru" }}{{ $resumeURL = "/Mahmoud_Ouf_Offensive_Security_Engineer_Resume_RU.pdf" }}{{ end }}
+{{ $linuxResumeURL := printf "/Mahmoud_Ouf_Linux_Sysadmin_Resume_%s.pdf" (upper .Site.Language.Lang) }}
 {{ with .Site.Params.hero.socialLinks }}
 {{ range .fontAwesomeIcons }}
 {{ if eq .icon "fab fa-telegram" }}{{ $telegramURL = .url }}{{ end }}
@@ -37,6 +38,7 @@
                 </a>
                 <a class="contact-link" href="{{ $telegramURL }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram" aria-hidden="true"></i> {{ i18n "contactTelegram" | default "Telegram" }}</a>
                 <a class="contact-link" href="{{ $resumeURL }}" download><i class="fas fa-file-arrow-down" aria-hidden="true"></i> {{ i18n "heroDownloadCV" | default "Résumé" }}</a>
+                <a class="contact-link" href="{{ $linuxResumeURL }}" download><i class="fas fa-file-arrow-down" aria-hidden="true"></i> {{ i18n "contactLinuxResume" }}</a>
             </div>
         </div>
     </div>
