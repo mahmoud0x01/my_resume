@@ -12,15 +12,13 @@ toc: true
 
 > **Research Note:** Findings below combine (a) anonymized patterns I encountered during authorized bug-bounty reconnaissance (no customer data disclosed, hosts redacted) and (b) reproduced misconfigurations in my isolated lab AWS account (12-digit ID `000000000000` placeholder, `example.com` sanitized). No production accounts tested without authorization.
 
-## Summary
+## Scope
 
-IAM is the #1 cloud risk because it is the staircase: one wildcard can turn a low-privileged key into account takeover. `iam:*` on `*` does not just grant one action — it grants the ability to create new permissions. Most breaches I see in recon are not 0-days but a policy that grants more than intended.
-
-This post covers **5 misconfigurations I actually hunt for** during authorized bug-bounty work, reproduced safely in my isolated lab account `000000000000`: (1) overly permissive `*:*` / `iam:*` policies, (2) wildcard trust policies on `AssumeRole`, (3) privilege escalation via `iam:PassRole` + `ec2:RunInstances` / `lambda:CreateFunction` (Rhino Security Labs technique), (4) access keys never rotated or leaked in Git, and (5) S3 data leaks via IAM `s3:*` on `*` plus bucket `Principal: "*"`. For each I share the anonymized bug-hunt pattern, the lab repro, and the mitigation a junior SOC can apply today.
+I recreated five IAM policy and trust configuration problems in a lab account. The examples use anonymized account identifiers. The lab output illustrates how to read a policy and decide what access to remove.
 
 ## Methodology
 
-I teach IAM hunting the way a senior walks a junior through triage — enumerate, read the policy like code, then prove with tools.
+I reviewed each policy alongside the identities and resources it covered.
 
 **Enumerate without exploiting.** With a scoped lab credential I use `iam:SimulatePrincipalPolicy` and `iam:GetAccountAuthorizationDetails` to ask "is `iam:PassRole` allowed?" without calling it. In bug-bounty recon I never brute-force; I read attached/inline policies, permission boundaries and `Conditions`.
 

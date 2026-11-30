@@ -15,9 +15,7 @@ description: "An in-depth look at how modern antivirus solutions detect threats 
 toc: true
 ---
 
-Understanding how antivirus evasion works is essential for both offensive and defensive security professionals. This knowledge helps red teamers simulate advanced threats and helps blue teamers understand what they're defending against.
-
-> ⚠️ **Disclaimer**: This content is for educational purposes and authorized security testing only. Always obtain proper authorization before testing these techniques.
+Endpoint products use several kinds of evidence when they classify a process. This background note discusses what a detection can establish and why a quiet dashboard is weak evidence of safety.
 
 ## How Modern AV Detection Works
 
@@ -258,17 +256,3 @@ If you're on the blue team, here's how to detect these techniques:
 4. **Use EDR with behavioral detection** - Not just signatures
 5. **Enable Credential Guard** - Prevents in-memory credential theft
 6. **Application whitelisting** - Only approved binaries execute
-
-## Conclusion
-
-AV evasion is a constant cat-and-mouse game. What works today may be detected tomorrow. The key principles remain:
-
-1. **Avoid known signatures** - Customize everything
-2. **Minimize disk artifacts** - In-memory is better
-3. **Blend with legitimate behavior** - Look normal
-4. **Test thoroughly** - Before any engagement
-5. **Stay updated** - Techniques evolve rapidly
-
-Understanding these techniques makes you a better penetration tester and a better defender.
-
-Stay curious, stay ethical! 🔐

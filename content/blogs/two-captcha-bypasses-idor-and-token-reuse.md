@@ -1,5 +1,5 @@
 ---
-title: "Two Captcha Bypasses — IDOR and Token Reuse"
+title: "Two CAPTCHA validation failures"
 date: 2024-01-25T10:00:00+00:00
 draft: false
 author: "Mahmoud Ouf"
@@ -11,7 +11,7 @@ tags:
   - CAPTCHA
   - Vulnerability Research
 image: /images/post.jpg
-description: "Original vulnerability research documenting novel captcha bypass techniques through Insecure Direct Object Reference (IDOR) and authentication token reuse vulnerabilities."
+description: "Two early reports about server-side CAPTCHA validation, preserved with the outcomes recorded at the time."
 toc: true
 ---
 
@@ -46,4 +46,3 @@ It was an Insecure Direct Object Reference. While testing example.com, I found t
 I found that in the URL there are `fail=1&captcha=1` parameters. I put 0 instead of 1, and I bypassed the captcha. I found that the captcha turned off, and I was able to bruteforce now!
 
 And the report is triaged (open).
-

@@ -9,9 +9,8 @@ image: /images/linux-hardening.png
 description: "Подробное руководство по харденингу Linux-серверов для продакшен-окружений: SSH, firewall, параметры ядра и мониторинг."
 toc: true
 ---
-## Краткое резюме
 
-Базовый чек-лист харденинга, который я применяю для любого прод-сервера (веб, БД, app-хост).
+Перед изменением SSH или правил межсетевого экрана стоит проверить резервный доступ и сохранить рабочую конфигурацию. В чек-листе собраны проверки учётных записей, сетевого доступа и журналов Ubuntu.
 
 **Покрытие:**
 - **Initial Setup:** создание non-root админа (`useradd`, `usermod -aG sudo/wheel`, `/etc/sudoers.d`), обновления (`apt`/`dnf`, `unattended-upgrades`).
@@ -24,6 +23,4 @@ toc: true
 - **Верификация:** `sshd -T | grep`, `ssh-audit localhost:2222` (95/100), `lynis audit system` (hardening index 85), `auditctl -s/-l`, `rkhunter --check`.
 - Таблица чек-листа и вывод: харднинг — непрерывный процесс, принцип least privilege.
 
-> 🇷🇺 **Перевод в процессе** — выше краткое резюме. Полный гайд со всеми блоками кода Bash/INI и таблицей: [English version](/blogs/hardening-linux-servers-production-checklist/).
-> Все команды, пути, пакеты и конфиги оставлены на английском.
-
+[Полная версия на английском](/blogs/hardening-linux-servers-production-checklist/).

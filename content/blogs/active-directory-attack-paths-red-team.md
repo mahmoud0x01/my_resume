@@ -15,9 +15,7 @@ description: "Explore common Active Directory attack paths used by red teamers, 
 toc: true
 ---
 
-Active Directory (AD) is the backbone of enterprise Windows environments—and a prime target for attackers. Understanding common attack paths is essential for both offensive and defensive security teams.
-
-> ⚠️ **Disclaimer**: This content is for authorized security testing and educational purposes only. Always obtain proper written authorization.
+These notes collect common Active Directory permission and authentication problems. For a defender, a useful review ends with the affected identities, the permission to change and a way to verify the change.
 
 ## The Kill Chain: Initial Access to Domain Admin
 
@@ -310,15 +308,3 @@ Invoke-Mimikatz -Command '"privilege::debug" "misc::skeleton"'
 | CrackMapExec | Swiss army knife for AD |
 | Mimikatz | Credential extraction |
 | PowerView | PowerShell AD enumeration |
-
-## Conclusion
-
-Active Directory attacks follow predictable patterns. Understanding these paths helps you:
-
-- **Red Team**: Simulate realistic threats
-- **Blue Team**: Know what to monitor and defend
-- **Purple Team**: Validate detection capabilities
-
-The key is layered defense—no single control stops all attacks, but together they make an attacker's job significantly harder.
-
-Happy hunting! 🎯

@@ -1,5 +1,5 @@
 ---
-title: "AppArmor as an RCE Killswitch: A Blue-Team Defense Validation"
+title: "Testing AppArmor confinement and a PHP fix separately"
 date: 2025-02-10T10:00:00+00:00
 draft: false
 author: "Mahmoud Ouf"
@@ -12,22 +12,11 @@ tags:
   - Defense
   - System Administration
 image: /images/apparmor-rce.png
-description: "An authorized blue-team assessment: exploit a trivial PHP RCE on Apache, contain it at runtime with an AppArmor profile, and then remediate the source. Includes profile snippets, audit logs, and validation output."
+description: "I tested two changes separately in a PHP lab."
 toc: true
 ---
 
-This is an **authorized** blue-team defense-validation exercise: prove a known
-PHP remote-code-execution (RCE) is exploitable, contain it at runtime with
-**AppArmor**, re-test to confirm the exploit is neutralized, and finally fix the
-root cause in source code. Everything below uses documentation ranges
-(`10.0.0.0/8`, `example.com`) — sample artifacts only.
-
-> ⚠️ **Technical note:** AppArmor is a *path- and capability-based* LSM. It
-> confines a process by denying **execution of specific binaries**, file writes,
-> and network access — it is **not** a syscall filter (that is **seccomp**'s
-> job). What it *does* is stop the web process from ever `execve()`-ing
-> `/bin/sh`, which is exactly what an RCE payload needs. The result is the same
-> from the attacker's perspective: the RCE is dead.
+I tested two changes separately in a PHP lab. First I enabled an AppArmor profile for Apache and saw the process denial in the audit log. Then I changed how the application handled input and repeated the check with the profile removed. This time the application itself rejected the request.
 
 ## 1. The Target: A Vulnerable Endpoint
 
@@ -181,12 +170,6 @@ returns `400` for anything outside the allowlist.
 | 4 | Remediate source + `disable_functions` | Root cause closed |
 | 5 | Remove compensating profile, re-test | Still safe (allowlist) |
 
-## 7. Lessons Learned
+## What the evidence shows
 
-1. **AppArmor = runtime containment** — an RCE killswitch while you ship the real fix.
-2. **Source fix = root cause** — never rely on the LSM as the only defense.
-3. **Least privilege** — the web process should not be able to exec shells or open arbitrary sockets.
-4. **seccomp is complementary** — if you need *syscall*-level restriction (e.g. block `execve` system-wide for a service), layer seccomp/BPF-LSM on top.
-5. **Complain → Enforce** — profile safely before enforcing in production.
-
-Defense in depth: confine the process, fix the code, disable the footguns. 🛡️
+The audit log establishes that the profile blocked one process action. The repeat check with the profile removed isolates the effect of changing the application.

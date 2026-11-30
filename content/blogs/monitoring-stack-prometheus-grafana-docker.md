@@ -12,11 +12,11 @@ tags:
   - DevOps
   - Home Lab
 image: /images/prometheus-grafana-stack.png
-description: "Set up a complete monitoring solution with Prometheus, Grafana, and Alertmanager using Docker Compose for your home lab or small infrastructure."
+description: "Docker Compose configuration for a Linux monitoring lab and a guide to telling a failed scrape from a failed HTTP probe."
 toc: true
 ---
 
-Every system administrator needs visibility into their infrastructure. In this guide, we'll build a complete monitoring stack using Prometheus for metrics collection, Grafana for visualization, and Alertmanager for notifications—all containerized with Docker Compose.
+This Compose stack watches a Linux host and the services running on it. Node Exporter supplies host metrics, cAdvisor covers containers, and Blackbox Exporter checks HTTP endpoints. When an alert fires, the first question is which of those checks failed.
 
 ## Architecture Overview
 
@@ -276,15 +276,15 @@ groups:
           summary: "Low disk space"
           description: "Disk space is below 15% on {{ $labels.instance }}."
 
-      # Service down
-      - alert: ServiceDown
+      # Prometheus could not scrape the target
+      - alert: ScrapeFailed
         expr: up == 0
         for: 1m
         labels:
           severity: critical
         annotations:
-          summary: "Service is down"
-          description: "{{ $labels.job }} has been down for more than 1 minute."
+          summary: "Prometheus scrape failed"
+          description: "Prometheus could not scrape {{ $labels.instance }} for one minute."
 
   - name: container-alerts
     rules:
@@ -501,16 +501,6 @@ Then add to Prometheus:
       - '192.168.1.101:9100'
 ```
 
-## Conclusion
+## Reading an alert
 
-You now have a production-grade monitoring stack that provides:
-
-- **Real-time metrics** from all your systems
-- **Beautiful dashboards** in Grafana
-- **Instant alerts** via Telegram/Email
-- **Container monitoring** with cAdvisor
-- **Endpoint health checks** with Blackbox Exporter
-
-This setup scales well for home labs and small infrastructures. For larger deployments, consider adding Thanos or Cortex for long-term storage and high availability.
-
-Happy monitoring! 📊
+For the blackbox job, `up` tells you whether Prometheus could scrape the exporter. Check `probe_success{job="blackbox-http"}` to see whether the HTTP probe itself succeeded. A value of 1 for the first metric and 0 for the second points to a failed endpoint check. Look at the HTTP response and timing before declaring a host outage. [Prometheus multi-target exporter guide](https://prometheus.io/docs/guides/multi-target-exporter/)

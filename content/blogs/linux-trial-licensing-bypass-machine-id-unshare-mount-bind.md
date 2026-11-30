@@ -11,14 +11,7 @@ description: "Controlled lab simulation of real-world Linux desktop trial checks
 toc: true
 ---
 
-> **Research Only:** Tested in isolated VM on lab-owned trial binary (anonymized `licensed_app_linux`); no production bypass, no redistribution. For *defensive* learning — how not to bind licensing to `/etc/machine-id`.
-> ⚠️ Authorized security testing & educational purposes only — reverse engineering research.
-
-> **Scope — Controlled Simulation of a Real-World Pattern:** This research was conducted as a **controlled simulation** of a vulnerability pattern observed across multiple legitimate Linux desktop applications. The common implementation is minimal: on first run, persist a hash of `/etc/machine-id` with an expiry timestamp; on subsequent launches, `openat("/etc/machine-id")` → compare → “Trial expired” if matched. The defensive question this lab answers is: if trial state is bound solely to a world-readable filesystem path, what prevents a per-process view from restoring a trial without modifying the host? All reproduction here uses the anonymized lab binary `licensed_app_linux` in an isolated VM, with fake identifiers redacted to `[REDACTED_FAKE_ID]`.
-
-## Summary
-
-Identified and validated a weak trial-licensing check in a Linux trial binary (`licensed_app_linux` — anonymized lab binary). The application bound its trial state to the host's `/etc/machine-id` alone. Assessed the binary with `strings` and `strace`, then tested an isolated bypass using Linux mount namespaces: `unshare -m` with `mount --bind` over a fake `machine-id` — trial restored to active without modifying the host file. This post documents defensive detection and hardening.
+In an isolated Linux VM, I traced which system file a test application read when it checked its trial status. The trace explained a weakness in using a local machine identifier as proof of entitlement. The binary in this example is a lab fixture.
 
 ## Background — Why Vendors Use /etc/machine-id
 

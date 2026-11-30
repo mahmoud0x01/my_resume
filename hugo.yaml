@@ -32,11 +32,9 @@ languages:
       about:
         title: "Обо мне"
         content: |-
-          Движимый глубоким интересом к низкоуровневым механизмам, я воспринимаю кибербезопасность не просто как код, а как ремесло. Инженер-программист по образованию, исследователь наступательной безопасности по практике — специализируюсь на стыке качества прикладного кода и тестирования на проникновение веб/API, моделирования угроз и безопасной архитектуры.
+          Я проверяю безопасность веб-приложений и API. В программе Verisign я нашёл ошибку привязки аккаунтов в DomainScope. Компания подтвердила захват учётной записи и выплатила $1 000.
 
-          Мой бэкграунд в программной инженерии Томского государственного университета формирует системный подход к архитектуре, документированию и автоматизированному инструментарию. На наступательной стороне провожу авторизованные оценки безопасности и выявляю критические уязвимости — с именными раскрытиями для Verisign, DigitalOcean, Pinterest и Dell, 20+ отметками на Bugcrowd, результатом Топ-5 во внутреннем CTF Bastion и опубликованными исследованиями.
-
-          Тестирую строго в рамках авторизованного scope, придерживаюсь ответственного раскрытия и выстраиваю оценки в соответствии с фреймворками OWASP ASVS, NIST CSF, ISO 27001 и руководством GDPR для построения фундаментально устойчивых систем.
+          На стажировке в «Бастионе» исследовал кэширование веб-приложений. Окончил ТГУ по направлению «Программная инженерия». В портфолио публикую отчёты и заметки о том, как проверял изменения на своих Linux-стендах.
         toolkitTiers:
           - tier: "CORE"
             description: "Практика в лабах и авторизованных оценках — регулярное применение, включая отчётность"
@@ -59,20 +57,7 @@ languages:
               - name: "Стажёр — инженер-программист"
                 date: "Фев 2025 – Июнь 2026"
                 content: |
-                  **Контекст:** Университетские исследовательские проекты, требующие программной реализации и документации академического уровня.
-
-                  **Обязанности:**
-                  - Спроектировал и разработал 2 MVP в рамках заданного исследовательского scope
-                  - Создал 12 диаграмм (UML, компонентные и активности) для визуализации структуры системы и взаимодействий
-                  - Подготовил техническую документацию в соответствии с академическими стандартами
-                  - Участвовал в полном жизненном цикле разработки — требования, проектирование, реализация, документирование
-
-                  **Результаты:**
-                  - Поставил 2 MVP с полными пакетами документации
-                  - Подготовил 12 диаграмм для ревью и передачи
-                  - Обеспечил соответствие стандартам документации, готовой к публикации
-
-                  *Инженерная работа, развивающая системное мышление, архитектуру и инструментарий — не оценка безопасности.*
+                  Разработал два прототипа для университетских проектов. Подготовил документацию и 12 диаграмм, на которых показал компоненты и их взаимодействие.
           - company: "Bastion Security"
             companyUrl: "https://bastion-tech.ru/"
             jobs:
@@ -280,11 +265,9 @@ params:
     title: "About Me"
     image: "/images/me-avatar.png"
     content: |-
-      Driven by a deep fascination with low-level mechanics, I view cybersecurity not just as code, but as a craft. Software Engineer by degree, Offensive Security researcher by practice, I specialize in bridging application code quality with web/API penetration testing, threat modeling, and secure architecture.
+      I test web applications and APIs. I reported an account-linking flaw in Verisign DomainScope through Bugcrowd. Verisign confirmed account takeover and awarded $1,000.
 
-      My background in Software Engineering from Tomsk State University fuels my systematic approach to architecture, documentation, and automated tooling. On the offensive side, I conduct authorized security assessments and uncover critical vulnerabilities—with named disclosures for Verisign, DigitalOcean, Pinterest, and Dell, 20+ Bugcrowd acknowledgments, a Top 5 placement in Bastion’s CTF, and published research.
-
-      I test strictly within authorized scope, practice responsible disclosure, and align assessments with frameworks like OWASP ASVS, NIST CSF, ISO 27001, and GDPR guidelines to build fundamentally resilient systems.
+      At Bastion Security I researched web caching. I studied Software Engineering at Tomsk State University. My portfolio includes the original bounty record and lab notes on how I checked security fixes and diagnosed Linux services.
     proofPoints:
       - value: "20+"
         label: "Bug Bounty HoF Acknowledgments"
@@ -373,21 +356,7 @@ params:
           - name: "Software Engineer, Intern"
             date: "Feb 2025 - June 2026"
             content: |
-              **Context:** University research projects requiring software implementation and academic-grade documentation.
-
-              **Responsibilities:**
-              - Designed and developed 2 MVPs within defined research scope
-              - Created 12 diagrams (UML, component and activity) to visualize system structure and interactions
-              - Produced technical documentation aligned with academic standards
-              - Participated in the full software development lifecycle — requirements, design, implementation, documentation
-
-              **Outcomes:**
-              - Delivered 2 MVPs with complete documentation packages
-              - Provided 12 diagrams supporting review and handover
-              - Met publication-ready documentation standards
-
-              *Engineering work that builds system reasoning, architecture and tooling — not security assessment.*
-
+              Built two software prototypes for university projects. Wrote the documentation and drew 12 diagrams showing components, activities and how the systems fit together.
       - company: "Bastion Security"
         companyUrl: "https://bastion-tech.ru/"
         jobs:
