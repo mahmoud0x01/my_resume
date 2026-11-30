@@ -15,7 +15,7 @@ description: "A comprehensive guide to hardening Linux servers for production en
 toc: true
 ---
 
-Before changing SSH or firewall settings on a Linux host, I want a working recovery route and a record of the current configuration. The checks below cover accounts, access, logging and verification on an Ubuntu server.
+When setting up a new Linux server—whether it's a web server, database, or application host—security hardening is non-negotiable. This guide covers the essential steps I follow when preparing any production Linux server.
 
 ## Initial Setup
 
@@ -448,3 +448,15 @@ $ sudo rkhunter --check --skip-application-check --report-warnings-only
 ```
 
 A hardening index of **85+** with a clean rkhunter pass is the bar I hold production builds to before they leave the lab.
+
+## Conclusion
+
+Server hardening is not a one-time task—it's an ongoing process. These configurations provide a solid baseline, but you should:
+
+1. Regularly audit your systems
+2. Keep everything updated
+3. Monitor logs proactively
+4. Test your security controls
+5. Follow the principle of least privilege
+
+Security is a journey, not a destination. Stay vigilant! 🛡️

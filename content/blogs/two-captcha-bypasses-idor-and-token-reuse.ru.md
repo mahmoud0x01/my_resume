@@ -1,15 +1,14 @@
 ---
-title: "Две ошибки проверки CAPTCHA"
+title: "Два обхода капчи — IDOR и повторное использование токенов"
 date: 2024-01-25T10:00:00+00:00
 draft: false
 author: "Mahmoud Ouf"
 tags: ["Security","Bug Bounty","Web Security","IDOR","CAPTCHA","Vulnerability Research"]
 categories: []
 image: /images/post.jpg
-description: "Два ранних отчёта о том, как сервисы проверяли CAPTCHA. Сохранил исходные заметки и статусы на момент публикации."
+description: "Оригинальное исследование уязвимостей: новые техники обхода капчи через Insecure Direct Object Reference (IDOR) и уязвимости повторного использования токенов аутентификации."
 toc: true
 ---
-
 Это мой первый write-up. Расскажу, как обошёл капчу у двух компаний.
 
 ## Первый — повторное использование токена капчи (Captcha Token Reuse)
@@ -32,3 +31,4 @@ toc: true
 
 > 🇷🇺 Краткий перевод — полный оригинал с деталями: [English version](/blogs/two-captcha-bypasses-idor-and-token-reuse/).
 > Параметры `g-recaptcha-response`, `fail`/`captcha` и ответы компании оставлены на английском.
+
