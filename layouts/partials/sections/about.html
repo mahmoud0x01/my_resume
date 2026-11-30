@@ -25,7 +25,13 @@
 
             <div class="about-copy content">
                 <div class="about-content">
+                    {{ if eq .Site.Language.Lang "en" }}
+                    {{ range split $aboutContent "\n\n" }}
+                    <p>{{ . }}</p>
+                    {{ end }}
+                    {{ else }}
                     {{ $aboutContent | markdownify }}
+                    {{ end }}
                 </div>
 
                 {{/* focusAreas retained for backward compat, BBO is primary */}}
