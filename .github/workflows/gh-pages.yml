@@ -13,12 +13,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: true
-
-defaults:
-  run:
-    shell: bash
 
 jobs:
   build:
@@ -28,57 +24,49 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
-          fetch-depth: 0
 
-      - name: Setup Hugo
+      - name: Set up Hugo
         uses: peaceiris/actions-hugo@v2
         with:
-          hugo-version: 'latest'
+          hugo-version: '0.170.1'
           extended: true
 
-      - name: Clean build artifacts
-        run: |
-          rm -rf public
-          rm -rf resources/_gen
-          rm -rf .hugo_build.lock
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: redesign-prototype/package-lock.json
 
-      - name: Setup Pages
+      - name: Configure Pages
         id: pages
         uses: actions/configure-pages@v4
 
-      - name: Build with Hugo
-        env:
-          HUGO_ENVIRONMENT: production
-          HUGO_ENV: production
-        run: |
-          # Clean any existing public directory and resources
-          rm -rf public
-          rm -rf resources/_gen
-          # Use custom domain if CNAME exists, otherwise use GitHub Pages URL
-          if [ -f static/CNAME ]; then
-            DOMAIN=$(cat static/CNAME)
-            BASE_URL="https://${DOMAIN}/"
-          else
-            BASE_URL="${{ steps.pages.outputs.base_url }}/"
-          fi
-          # Build with clean cache
-          hugo \
-            --gc \
-            --minify \
-            --cleanDestinationDir \
-            --baseURL "$BASE_URL"
+      - name: Install portfolio dependencies
+        run: npm ci --prefix redesign-prototype
 
-      - name: Verify build content
+      - name: Build static portfolio
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+          HUGO_ENVIRONMENT: production
         run: |
-          echo "Checking built content..."
-          ls -la public/ || echo "Public directory not found!"
-          echo "Blog posts in public:"
-          ls public/blogs/ || echo "No blogs directory"
-          
+          if [ -f static/CNAME ]; then
+            export PORTFOLIO_BASE_URL="https://$(cat static/CNAME)/"
+          else
+            export PORTFOLIO_BASE_URL="${PAGES_BASE_URL%/}/"
+          fi
+          npm run build --prefix redesign-prototype
+
+      - name: Verify localized routes and assets
+        run: |
+          for path in index.html ru/index.html blogs/index.html ru/blogs/index.html prototype-assets/main.css prototype-assets/main.js; do
+            test -s "redesign-prototype/dist/$path" || { echo "Missing $path"; exit 1; }
+          done
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./public
+          path: redesign-prototype/dist
 
   deploy:
     environment:
@@ -90,4 +78,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-

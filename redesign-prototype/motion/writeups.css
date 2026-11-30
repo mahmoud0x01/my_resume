@@ -1,0 +1,66 @@
+.writing-carousel { min-width: 0; }
+.writing-carousel .writing-featured-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  align-items: stretch;
+  gap: 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  border-radius: var(--radius);
+  scrollbar-width: thin;
+}
+.writing-carousel .writing-featured-grid:focus-visible { outline-offset: 4px; }
+.writing-carousel .writing-featured-grid > .writing-card {
+  grid-column: auto;
+  width: 100%;
+  justify-self: stretch;
+  scroll-snap-align: start;
+}
+.writing-carousel .writing-card--with-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  overflow: clip;
+}
+.writing-carousel .writing-card-media {
+  position: relative;
+  min-height: clamp(230px, 30vw, 370px);
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+.writing-carousel .writing-card-media > img,
+.writing-carousel .tilted-card-figure { position: absolute; inset: 0; }
+.writing-carousel .writing-card-content { padding: clamp(18px, 3.4vw, 43px); }
+.writing-carousel h3 { font-size: clamp(1.4rem, 2.8vw, 2.1rem); }
+.writing-carousel .writing-card time { color: var(--muted); font-size: .85rem; }
+.writing-carousel-controls { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 13px; }
+.writing-carousel-controls[hidden] { display: none; }
+.writing-carousel-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper-solid);
+  color: var(--accent);
+  cursor: pointer;
+}
+.writing-carousel-controls button:hover { background: var(--accent-soft); }
+.writing-carousel-controls button[aria-disabled='true'] { opacity: .55; cursor: default; }
+.writing-carousel-dots { display: flex; align-items: center; }
+.writing-carousel-dots button { min-width: 34px; border-color: transparent; background: transparent; }
+.writing-carousel-dots span { width: 8px; height: 8px; border-radius: 99px; background: var(--quiet); transition: width 220ms var(--ease), background-color 220ms var(--ease); }
+.writing-carousel-dots button[aria-current] span { width: 20px; background: var(--accent); }
+@media (max-width: 680px) {
+  .writing-carousel { display: flex; flex-direction: column; }
+  .writing-carousel-controls { order: -1; margin: 0 0 10px; }
+  .recruiter-writing:has(.writing-carousel) .recruiter-section-heading { margin-bottom: 13px; }
+  .writing-carousel .writing-card--with-cover { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .writing-carousel .writing-card-media { aspect-ratio: 2.3 / 1; min-height: 0; }
+}
