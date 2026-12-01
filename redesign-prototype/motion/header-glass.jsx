@@ -15,6 +15,23 @@ function HeaderGlass({ layer }) {
     return () => observer.disconnect();
   }, [layer]);
 
+  useLayoutEffect(() => {
+    // The engine replaces its SVG filter when the measured navbar size changes.
+    // Sample the live page once, on the full navbar, instead of inside the warp span.
+    const syncRefraction = () => {
+      const filter = layer.querySelector('svg filter');
+      if (filter) layer.style.setProperty('--header-refraction', `url("#${filter.id}")`);
+      else layer.style.removeProperty('--header-refraction');
+    };
+    const observer = new MutationObserver(syncRefraction);
+    observer.observe(layer, { childList: true, subtree: true });
+    syncRefraction();
+    return () => {
+      observer.disconnect();
+      layer.style.removeProperty('--header-refraction');
+    };
+  }, [layer]);
+
   return (
     <GlassSurface
       className="header-glass-surface"
@@ -22,7 +39,7 @@ function HeaderGlass({ layer }) {
       padding="0px"
       mode="prominent"
       style={size}
-      glass={{ displacementScale: 64, blurAmount: .31, saturation: 150, aberrationIntensity: 1, elasticity: 0 }}
+      glass={{ displacementScale: 54, aberrationIntensity: 1, elasticity: 0 }}
     >
       <span className="header-glass-spacer" style={size} />
     </GlassSurface>
