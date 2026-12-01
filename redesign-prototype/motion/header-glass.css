@@ -1,55 +1,66 @@
 .header-frame {
-  --lens-fill: rgb(255 254 250 / .58);
-  --lens-highlight: rgb(255 255 255 / .8);
-  --lens-sheen: rgb(255 255 255 / .16);
-  --lens-rim: rgb(43 75 60 / .28);
-  --lens-shadow: rgb(26 47 37 / .14);
-  border-radius: 20px;
+  --glass-fill: rgb(253 255 252 / .57);
+  --glass-rim: rgb(52 83 66 / .27);
+  --glass-shadow: rgb(25 48 36 / .17);
+  --selection-fill: rgb(244 255 245 / .42);
+  --selection-rim: rgb(53 92 69 / .32);
+  --shell-rim-image: var(--exode-rim-wide, none);
+  border-radius: 24px;
 }
 [data-theme='dark'] .header-frame {
-  --lens-fill: rgb(14 26 20 / .66);
-  --lens-highlight: rgb(231 250 237 / .27);
-  --lens-sheen: rgb(180 230 197 / .05);
-  --lens-rim: rgb(177 218 191 / .24);
-  --lens-shadow: rgb(0 0 0 / .29);
+  --glass-fill: rgb(14 26 20 / .66);
+  --glass-rim: rgb(191 225 202 / .25);
+  --glass-shadow: rgb(0 0 0 / .32);
+  --selection-fill: rgb(169 226 189 / .13);
+  --selection-rim: rgb(191 243 209 / .36);
+}
+.glass-defs {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  pointer-events: none;
+}
+.header-frame[data-exode-refraction] {
+  --shell-filter: url("#exode-glass-wide");
+  --selection-filter: url("#exode-glass-pill");
+  --locale-filter: url("#exode-glass-locale");
 }
 .header-glass-layer {
-  --glass-fallback-fill: transparent;
-  --glass-fallback-shadow: none;
   position: absolute;
   inset: 0;
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  -webkit-backdrop-filter: blur(12px) saturate(145%);
-  /* Frost the page before passing it through the component's displacement map. */
-  backdrop-filter: blur(12px) saturate(145%) var(--header-refraction, );
-  box-shadow: 0 9px 24px -8px var(--lens-shadow);
+  background-color: var(--glass-fill);
+  background-image: var(--shell-rim-image);
+  background-size: 100% 100%;
+  box-shadow: inset 0 0 0 1px var(--glass-rim), 0 12px 28px -12px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(11px) saturate(140%);
+  backdrop-filter: blur(11px) saturate(140%) var(--shell-filter, );
 }
-.header-glass-layer::after {
-  position: absolute;
-  inset: 0;
-  content: '';
-  border-radius: inherit;
-  background-color: var(--lens-fill);
-  background-image: linear-gradient(var(--lens-sheen), transparent 70%);
-  box-shadow: inset 0 1px 1px var(--lens-highlight), inset 0 0 0 1px var(--lens-rim);
-}
-.header-glass-layer:has([data-glass-renderer='refractive'])::after { box-shadow: none; }
-.header-glass-surface { display: block; }
-.header-glass-surface[data-glass-renderer='frosted'] > div {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-.header-glass-surface .glass {
-  vertical-align: top;
-  box-shadow: none !important;
-}
-.header-glass-surface .glass__warp { display: none; }
-.header-glass-spacer { display: block; }
 .header-frame :is(.nav-motion a, .locale-switch a) { color: var(--text); }
-.header-frame .locale-switch { background: color-mix(in srgb, var(--panel) 55%, transparent); }
-.header-frame .nav-highlight { background: color-mix(in srgb, var(--accent-soft) 80%, transparent); }
+.header-frame .locale-switch {
+  background: color-mix(in srgb, var(--panel) 46%, transparent);
+  border-radius: 22px;
+}
+.header-frame :is(.nav-highlight, .locale-switch .nav-lang-active, .mobile-navigation nav a[aria-current='location']) {
+  border-radius: 999px;
+  background-color: var(--selection-fill);
+  background-image: var(--exode-rim-pill, none);
+  background-size: 100% 100%;
+  box-shadow: inset 0 0 0 1px var(--selection-rim), 0 3px 8px -3px var(--glass-shadow);
+  backdrop-filter: var(--selection-filter, saturate(125%));
+}
+.header-frame .locale-switch .nav-lang-active {
+  background-image: var(--exode-rim-locale, none);
+  backdrop-filter: var(--locale-filter, saturate(125%));
+}
+.header-frame .theme-button,
+.header-frame .mobile-navigation summary { border-radius: 999px; }
+@media (max-width: 600px) {
+  .header-frame { --shell-rim-image: var(--exode-rim-compact, none); border-radius: 23px; }
+  .header-frame[data-exode-refraction] { --shell-filter: url("#exode-glass-compact"); }
+}
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .header-glass-layer::after { background: color-mix(in srgb, var(--paper-solid) 91%, transparent); }
+  .header-glass-layer { background-color: color-mix(in srgb, var(--paper-solid) 94%, transparent); }
 }

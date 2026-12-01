@@ -305,7 +305,6 @@ for (const file of await readdir(stage, { recursive: true })) {
 }
 await cp(join(root, 'assets/portrait.webp'), join(stage, 'prototype-assets/portrait.webp'));
 await cp(join(root, 'motion/React-Bits-LICENSE.md'), join(stage, 'prototype-assets/React-Bits-LICENSE.md'));
-await cp(join(root, 'node_modules/liquid-glass-react/LICENSE'), join(stage, 'prototype-assets/Liquid-Glass-LICENSE.txt'));
 if (publicURL.hostname !== 'mahmoudouf.com') await rm(join(stage, 'CNAME'), { force: true });
 await writeFile(join(stage, '.nojekyll'), '');
 await rm(output, { recursive: true, force: true });

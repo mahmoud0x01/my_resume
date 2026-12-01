@@ -14,7 +14,7 @@ import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/cyrillic-400.css';
 import { blurReveal, dotField, linkHeadings, magnetize, trackContents } from './reading.jsx';
 import './site.css';
-import { enhanceHeaderGlass } from './header-glass.jsx';
+import { enhanceHeaderGlass } from './header-glass.js';
 import { enhanceWriteupCarousel } from './writeups.js';
 import './reading.css';
 import './writeups.css';
@@ -22,8 +22,9 @@ import './writeups.css';
 function SectionLinks({ links }) {
   const home = document.body.classList.contains('portfolio-home');
   const reducedMotion = useReducedMotion();
-  const [current, setCurrent] = useState(null);
+  const [current, setCurrent] = useState(home ? null : 'writing');
   const [pointed, setPointed] = useState(null);
+  const [focused, setFocused] = useState(null);
 
   useEffect(() => {
     if (!home) return;
@@ -46,14 +47,23 @@ function SectionLinks({ links }) {
     };
   }, [home, links]);
 
+  useEffect(() => {
+    for (const link of document.querySelectorAll('.mobile-navigation nav a')) {
+      if (link.hash.slice(1) === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }, [current]);
+
   return (
-    <Highlight mode="parent" containerClassName="nav-rail" controlledItems value={pointed ?? current} className="nav-highlight" exitDelay={100}
+    <Highlight mode="parent" containerClassName="nav-rail" controlledItems value={focused ?? pointed ?? current} className="nav-highlight" exitDelay={100}
       transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 440, damping: 36 }}>
       {links.map(({ href, id, label }) => (
         <HighlightItem key={id} value={id} asChild>
           <a href={href} aria-current={id === current ? 'location' : undefined}
             onPointerEnter={(event) => { if (event.pointerType !== 'touch') setPointed(id); }}
-            onPointerLeave={() => setPointed(null)}>{label}</a>
+            onPointerLeave={() => setPointed(null)}
+            onFocus={(event) => { if (event.currentTarget.matches(':focus-visible')) setFocused(id); }}
+            onBlur={() => setFocused(null)}>{label}</a>
         </HighlightItem>
       ))}
     </Highlight>

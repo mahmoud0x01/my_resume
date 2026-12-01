@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "preview": "node preview.mjs"
+    "preview": "node preview.mjs",
+    "glass:generate": "node scripts/generate-exode-glass.mjs"
   },
   "dependencies": {
     "@animate-ui/react": "^2.4.6",
@@ -13,10 +14,18 @@
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "cheerio": "^1.2.0",
     "esbuild": "^0.28.2",
-    "liquid-glass-react": "1.1.1",
     "lucide-react": "^1.84.0",
     "motion": "^14.14.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "exodeui": "7.2.27",
+    "playwright": "1.65.1"
+  },
+  "overrides": {
+    "exodeui": {
+      "@chenglou/pretext": "0.0.5"
+    }
   }
 }
