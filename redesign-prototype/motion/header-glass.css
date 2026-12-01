@@ -1,18 +1,28 @@
 .header-frame {
-  --glass-fill: rgb(253 255 252 / .57);
+  --glass-fill: rgb(253 255 252 / .32);
+  --glass-frost: blur(8px) saturate(148%) contrast(52%) brightness(129%);
   --glass-rim: rgb(52 83 66 / .27);
   --glass-shadow: rgb(25 48 36 / .17);
-  --selection-fill: rgb(244 255 245 / .42);
-  --selection-rim: rgb(53 92 69 / .32);
+  --selection-fill: rgb(186 228 205 / .23);
+  --selection-rim: rgb(60 95 76 / .38);
+  --selection-shine: rgb(255 255 255 / .9);
+  --selection-shadow: rgb(43 101 73 / .24);
+  --selection-ink: #0a3324;
+  --selection-frost: saturate(125%);
   --shell-rim-image: var(--exode-rim-wide, none);
   border-radius: 24px;
 }
 [data-theme='dark'] .header-frame {
-  --glass-fill: rgb(14 26 20 / .66);
+  --glass-fill: rgb(14 26 20 / .62);
+  --glass-frost: blur(11px) saturate(140%) contrast(88%);
   --glass-rim: rgb(191 225 202 / .25);
   --glass-shadow: rgb(0 0 0 / .32);
-  --selection-fill: rgb(169 226 189 / .13);
-  --selection-rim: rgb(191 243 209 / .36);
+  --selection-fill: rgb(169 226 189 / .17);
+  --selection-rim: rgb(191 243 209 / .42);
+  --selection-shine: rgb(228 255 242 / .57);
+  --selection-shadow: rgb(0 0 0 / .37);
+  --selection-ink: #dcffeb;
+  --selection-frost: saturate(125%) brightness(82%);
 }
 .glass-defs {
   position: absolute;
@@ -35,12 +45,12 @@
   background-image: var(--shell-rim-image);
   background-size: 100% 100%;
   box-shadow: inset 0 0 0 1px var(--glass-rim), 0 12px 28px -12px var(--glass-shadow);
-  -webkit-backdrop-filter: blur(11px) saturate(140%);
-  backdrop-filter: blur(11px) saturate(140%) var(--shell-filter, );
+  -webkit-backdrop-filter: var(--glass-frost);
+  backdrop-filter: var(--glass-frost) var(--shell-filter, );
 }
 .header-frame :is(.nav-motion a, .locale-switch a) { color: var(--text); }
 .header-frame .locale-switch {
-  background: color-mix(in srgb, var(--panel) 46%, transparent);
+  background: color-mix(in srgb, var(--panel) 24%, transparent);
   border-radius: 22px;
 }
 .header-frame :is(.nav-highlight, .locale-switch .nav-lang-active, .mobile-navigation nav a[aria-current='location']) {
@@ -48,12 +58,16 @@
   background-color: var(--selection-fill);
   background-image: var(--exode-rim-pill, none);
   background-size: 100% 100%;
-  box-shadow: inset 0 0 0 1px var(--selection-rim), 0 3px 8px -3px var(--glass-shadow);
-  backdrop-filter: var(--selection-filter, saturate(125%));
+  box-shadow: inset 0 1px 2px var(--selection-shine), inset 0 0 0 1px var(--selection-rim), 0 5px 12px -4px var(--selection-shadow);
+  -webkit-backdrop-filter: var(--selection-frost);
+  backdrop-filter: var(--selection-frost) var(--selection-filter, );
 }
 .header-frame .locale-switch .nav-lang-active {
   background-image: var(--exode-rim-locale, none);
-  backdrop-filter: var(--locale-filter, saturate(125%));
+  backdrop-filter: var(--selection-frost) var(--locale-filter, );
+}
+.header-frame :is(.nav-motion a[aria-current='location'], .mobile-navigation nav a[aria-current='location'], .locale-switch .nav-lang-active) {
+  color: var(--selection-ink);
 }
 .header-frame .theme-button,
 .header-frame .mobile-navigation summary { border-radius: 999px; }

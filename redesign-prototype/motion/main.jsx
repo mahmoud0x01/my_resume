@@ -22,9 +22,8 @@ import './writeups.css';
 function SectionLinks({ links }) {
   const home = document.body.classList.contains('portfolio-home');
   const reducedMotion = useReducedMotion();
-  const [current, setCurrent] = useState(home ? null : 'writing');
-  const [pointed, setPointed] = useState(null);
-  const [focused, setFocused] = useState(null);
+  const firstSection = links[0]?.id;
+  const [current, setCurrent] = useState(home ? firstSection : 'writing');
 
   useEffect(() => {
     if (!home) return;
@@ -34,7 +33,7 @@ function SectionLinks({ links }) {
     const locate = () => {
       frame = 0;
       const edge = Math.min(255, innerHeight * 0.32);
-      setCurrent(sections.findLast((section) => section.getBoundingClientRect().top < edge)?.id ?? null);
+      setCurrent(sections.findLast((section) => section.getBoundingClientRect().top < edge)?.id ?? firstSection);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(locate); };
     locate();
@@ -45,7 +44,7 @@ function SectionLinks({ links }) {
       window.removeEventListener('resize', schedule);
       cancelAnimationFrame(frame);
     };
-  }, [home, links]);
+  }, [firstSection, home, links]);
 
   useEffect(() => {
     for (const link of document.querySelectorAll('.mobile-navigation nav a')) {
@@ -55,15 +54,11 @@ function SectionLinks({ links }) {
   }, [current]);
 
   return (
-    <Highlight mode="parent" containerClassName="nav-rail" controlledItems value={focused ?? pointed ?? current} className="nav-highlight" exitDelay={100}
+    <Highlight mode="parent" containerClassName="nav-rail" controlledItems value={current} className="nav-highlight" boundsOffset={{ top: 1, left: -2, width: 4, height: -2 }}
       transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 440, damping: 36 }}>
       {links.map(({ href, id, label }) => (
         <HighlightItem key={id} value={id} asChild>
-          <a href={href} aria-current={id === current ? 'location' : undefined}
-            onPointerEnter={(event) => { if (event.pointerType !== 'touch') setPointed(id); }}
-            onPointerLeave={() => setPointed(null)}
-            onFocus={(event) => { if (event.currentTarget.matches(':focus-visible')) setFocused(id); }}
-            onBlur={() => setFocused(null)}>{label}</a>
+          <a href={href} aria-current={id === current ? 'location' : undefined}>{label}</a>
         </HighlightItem>
       ))}
     </Highlight>
