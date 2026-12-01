@@ -22,8 +22,7 @@ import './writeups.css';
 function SectionLinks({ links }) {
   const home = document.body.classList.contains('portfolio-home');
   const reducedMotion = useReducedMotion();
-  const firstSection = links[0]?.id;
-  const [current, setCurrent] = useState(home ? firstSection : 'writing');
+  const [current, setCurrent] = useState(home ? null : 'writing');
 
   useEffect(() => {
     if (!home) return;
@@ -32,8 +31,11 @@ function SectionLinks({ links }) {
     let frame = 0;
     const locate = () => {
       frame = 0;
-      const edge = Math.min(255, innerHeight * 0.32);
-      setCurrent(sections.findLast((section) => section.getBoundingClientRect().top < edge)?.id ?? firstSection);
+      // Match the native hash links' landing position below the sticky bar.
+      const doc = document.documentElement;
+      const atEnd = scrollY > 0 && doc.scrollHeight - scrollY - innerHeight <= 2;
+      const edge = atEnd ? innerHeight : parseFloat(getComputedStyle(doc).scrollPaddingTop) + 2;
+      setCurrent(sections.findLast((section) => section.getBoundingClientRect().top < edge)?.id ?? null);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(locate); };
     locate();
@@ -44,7 +46,7 @@ function SectionLinks({ links }) {
       window.removeEventListener('resize', schedule);
       cancelAnimationFrame(frame);
     };
-  }, [firstSection, home, links]);
+  }, [home, links]);
 
   useEffect(() => {
     for (const link of document.querySelectorAll('.mobile-navigation nav a')) {
@@ -54,7 +56,7 @@ function SectionLinks({ links }) {
   }, [current]);
 
   return (
-    <Highlight mode="parent" containerClassName="nav-rail" controlledItems value={current} className="nav-highlight" boundsOffset={{ top: 1, left: -2, width: 4, height: -2 }}
+    <Highlight mode="parent" containerClassName="nav-rail" controlledItems value={current} className="nav-highlight" boundsOffset={{ top: 1, left: 1, width: -2, height: -2 }} exitDelay={0}
       transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 440, damping: 36 }}>
       {links.map(({ href, id, label }) => (
         <HighlightItem key={id} value={id} asChild>

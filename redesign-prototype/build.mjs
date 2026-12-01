@@ -2,7 +2,7 @@ import { build } from 'esbuild';
 import { load } from 'cheerio';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Award, Box, BriefcaseBusiness, ChevronDown, CodeXml, Eye, FileBadge, FlaskConical, GitFork, GraduationCap, Mail, Menu, Moon, Network, Send, ShieldCheck, Sun } from 'lucide-react';
+import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Award, Box, BriefcaseBusiness, ChevronDown, Eye, FileBadge, FlaskConical, GitFork, GraduationCap, Mail, Menu, Moon, Network, Send, ShieldCheck, Sun } from 'lucide-react';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
@@ -43,7 +43,7 @@ function redesignHeader($, lang) {
   const switchLabel = ru ? 'Переключить цветовую тему' : 'Toggle color theme';
   const navLabel = ru ? 'Навигация' : 'Navigation';
   $('#profileHeader').replaceWith(`<header class="prototype-header"><a href="#main-content" class="skip-link">${ru ? 'К содержанию' : 'Skip to content'}</a>
-    <div class="header-frame"><div class="header-glass-layer" data-header-glass aria-hidden="true"></div><a class="wordmark" href="${home}">${mark(CodeXml, 18)}<span>Mahmoud Ouf</span></a>
+    <div class="header-frame"><div class="header-glass-layer" data-header-glass aria-hidden="true"></div><a class="wordmark" href="${home}">Mahmoud Ouf</a>
       <nav class="section-navigation" aria-label="${navLabel}"><div class="nav-motion" data-nav-links>${links}</div></nav>
       <div class="header-controls"><div class="locale-switch" role="group" aria-label="${ru ? 'Язык' : 'Language'}">${locales}</div>
       <button class="theme-button" data-theme-button type="button" aria-label="${switchLabel}" aria-pressed="false">${mark(Moon, 17, 'icon-moon')}${mark(Sun, 17, 'icon-sun')}</button></div>
