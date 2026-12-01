@@ -49,12 +49,7 @@ function redesignHeader($, lang) {
       <button class="theme-button" data-theme-button type="button" aria-label="${switchLabel}" aria-pressed="false">${mark(Moon, 17, 'icon-moon')}${mark(Sun, 17, 'icon-sun')}</button></div>
       <details class="mobile-navigation"><summary aria-label="${navLabel}">${mark(Menu, 21)}${mark(ChevronDown, 14)}</summary><nav aria-label="${navLabel}">${links}</nav></details>
     </div></header>`);
-  $('footer .footer-inner').after(`<div class="footer-socials">${social}</div>`);
-  const aliases = { education: 'credentials', projects: 'writing', achievements: 'disclosures', awards: 'awards' };
-  $('footer a[href*="#"]').each((_, el) => {
-    const [, id] = $(el).attr('href').split('#');
-    $(el).attr('href', `${home}#${aliases[id] || id}`);
-  });
+  $('footer .footer-inner').replaceWith(`<div class="footer-socials">${social}</div>`);
 }
 
 async function readFeaturedCovers() {
@@ -82,6 +77,7 @@ function redesignHome($, lang, covers, archive) {
   eyebrow.before($('<div class="portrait-frame panel-axis"></div>').append(portrait));
   const stage = $('<div class="hero-stage"></div>');
   content.prepend(stage.append(content.children().not('.hero-cards-page')));
+  identity.find('.identity-card-meta, .identity-card-name, .identity-card-role').remove();
   identity.find('dd br').replaceWith(' · ');
   stage.append(identity);
   const actions = $('.hero-actions');

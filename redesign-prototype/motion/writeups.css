@@ -1,13 +1,14 @@
 .writing-carousel { min-width: 0; }
 .recruiter-writing:has(.writing-carousel) .recruiter-section-heading { margin-bottom: clamp(16px, 2.4vw, 29px); }
 .writing-prism {
-  --spread: 56%;
   --tint: #86c3a9;
   position: relative;
   isolation: isolate;
-  height: clamp(200px, 31vw, 360px);
-  overflow: clip;
-  perspective: 1050px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.05fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 12px clamp(12px, 2.4vw, 28px);
+  padding: 10px 0 14px;
   touch-action: pan-y;
 }
 .writing-prism[data-tone='1'] { --tint: #a4c88c; }
@@ -21,37 +22,50 @@
   background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--tint) 18%, transparent), transparent 68%);
 }
 .writing-prism-cover {
-  --x: 0%;
-  --tilt: 0deg;
-  --scale: 1;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: block;
-  width: min(57%, 570px);
-  aspect-ratio: 16 / 9;
+  position: relative;
+  display: grid;
+  min-width: 0;
+  width: 100%;
+  grid-row: 1;
+  align-content: start;
+  gap: 9px;
   padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  text-align: center;
+  font-family: var(--display-font);
+  color: var(--text);
+}
+.writing-prism-cover .writing-card-media {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 9;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
-  transform: translate(-50%, -50%) translateX(var(--x)) rotateY(var(--tilt)) scale(var(--scale));
-  transition: transform 540ms var(--ease), opacity 380ms var(--ease), border-color 380ms var(--ease);
+  transform-origin: top left;
 }
-.writing-prism-cover .writing-card-media { display: block; position: absolute; inset: 0; border-radius: calc(var(--radius) - 1px); }
-.writing-prism-cover img { pointer-events: none; user-select: none; transition: filter 480ms var(--ease); }
-.writing-prism-cover:is([data-position='left'], [data-position='right']) {
-  --scale: .7;
-  opacity: .8;
-  cursor: pointer;
-  z-index: 1;
-}
-.writing-prism-cover[data-position='left'] { --x: calc(-1 * var(--spread)); --tilt: 16deg; }
-.writing-prism-cover[data-position='right'] { --x: var(--spread); --tilt: -16deg; }
-.writing-prism-cover:not([data-position='center']) img { filter: grayscale(.85) saturate(.72); }
+.writing-prism-cover img { pointer-events: none; user-select: none; transition: filter 380ms var(--ease); }
+.writing-prism-cover:not([data-position='center']) { margin-top: clamp(30px, 6vw, 78px); cursor: pointer; }
+.writing-prism-cover[data-position='left'] { grid-column: 1; }
+.writing-prism-cover[data-position='right'] { grid-column: 3; }
+.writing-prism-cover:not([data-position='center']) img { filter: grayscale(.62) saturate(.75); }
 .writing-prism-cover:is(:hover, :focus-visible) img { filter: none; }
 .writing-prism-cover:focus-visible { z-index: 4; }
-.writing-prism-cover[data-position='center'] { z-index: 2; border-color: color-mix(in srgb, var(--tint) 52%, var(--line)); }
-.writing-prism-cover[data-position='center']::after {
+.writing-prism-cover[data-position='center'] { grid-column: 2; z-index: 2; }
+.writing-prism-cover[data-position='center'] .writing-card-media { border-color: color-mix(in srgb, var(--tint) 52%, var(--line)); }
+.writing-prism-title {
+  padding-inline: 5px;
+  color: var(--muted);
+  font-size: clamp(.74rem, 1.08vw, .92rem);
+  font-weight: 690;
+  line-height: 1.42;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.writing-prism-cover:is(:hover, :focus-visible) .writing-prism-title { color: var(--text); }
+.writing-prism-cover[data-position='center'] .writing-prism-title { display: none; }
+.writing-prism-cover[data-position='center'] .writing-card-media::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -62,7 +76,7 @@
   background-size: 270% 100%;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .writing-prism[data-changed] .writing-prism-cover[data-position='center']::after { animation: writing-prism-sweep 760ms var(--ease) both; }
+  .writing-prism[data-changed] .writing-prism-cover[data-position='center'] .writing-card-media::after { animation: writing-prism-sweep 760ms var(--ease) both; }
   @keyframes writing-prism-sweep {
     0% { opacity: 0; background-position: 100% 0; }
     21% { opacity: 1; }
@@ -120,10 +134,10 @@
 .writing-index-meta { color: var(--muted); font: .72rem/1.35 var(--mono); }
 
 @media (max-width: 680px) {
-  .writing-prism { --spread: 55%; height: clamp(155px, 48vw, 260px); }
-  .writing-prism-cover { width: 74%; }
-  .writing-prism-cover[data-position='left'] { --tilt: 11deg; }
-  .writing-prism-cover[data-position='right'] { --tilt: -11deg; }
+  .writing-prism { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 11px; }
+  .writing-prism-cover[data-position='center'] { grid-column: 1 / -1; width: min(84%, 425px); justify-self: center; }
+  .writing-prism-cover:not([data-position='center']) { grid-row: 2; width: min(100%, 170px); margin-top: 0; justify-self: center; }
+  .writing-prism-cover[data-position='right'] { grid-column: 2; }
   .writing-carousel[data-prism] .writing-card-content { gap: 7px; }
   .writing-index li a { grid-template-columns: minmax(0, 1fr) 16px; gap: 3px 10px; }
   .writing-index-meta { grid-row: 2; }

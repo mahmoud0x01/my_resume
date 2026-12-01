@@ -9,6 +9,7 @@ export function enhanceWriteupCarousel() {
   const controls = carousel.querySelector('.writing-carousel-controls');
   const dots = [...controls.querySelectorAll('[data-slide]')];
   const status = carousel.querySelector('[data-writing-status]');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const stage = document.createElement('div');
   stage.className = 'writing-prism';
   const covers = media.map((cover, index) => {
@@ -17,10 +18,15 @@ export function enhanceWriteupCarousel() {
     if (image) image.draggable = false;
     button.className = 'writing-prism-cover';
     button.type = 'button';
-    button.setAttribute('aria-label', dots[index].getAttribute('aria-label'));
+    const title = dots[index].getAttribute('aria-label');
+    button.setAttribute('aria-label', title);
     button.setAttribute('aria-controls', track.id);
     button.addEventListener('click', () => select(index));
-    button.append(cover);
+    const caption = document.createElement('span');
+    caption.className = 'writing-prism-title';
+    caption.setAttribute('aria-hidden', 'true');
+    caption.textContent = title;
+    button.append(cover, caption);
     stage.append(button);
     return button;
   });
@@ -32,6 +38,8 @@ export function enhanceWriteupCarousel() {
   function select(index) {
     const next = (index + slides.length) % slides.length;
     if (next === active) return;
+    const before = active >= 0 && !reducedMotion.matches ? media.map((cover) => cover.getBoundingClientRect()) : [];
+    for (const cover of media) cover.getAnimations().forEach((animation) => animation.cancel());
     if (active >= 0) stage.dataset.changed = '';
     active = next;
     stage.dataset.tone = String(active);
@@ -45,6 +53,15 @@ export function enhanceWriteupCarousel() {
       else dots[step].removeAttribute('aria-current');
       slide.inert = !current;
       slide.toggleAttribute('data-current', current);
+    });
+    before.forEach((start, step) => {
+      const cover = media[step];
+      const end = cover.getBoundingClientRect();
+      if (!end.width) return;
+      cover.animate([
+        { transform: `translate(${start.left - end.left}px, ${start.top - end.top}px) scale(${start.width / end.width})` },
+        { transform: 'none' },
+      ], { duration: 460, easing: 'cubic-bezier(.2,.75,.22,1)' });
     });
     if ('changed' in stage.dataset) status.textContent = `${dots[active].getAttribute('aria-label')} (${active + 1} / ${slides.length})`;
   }
