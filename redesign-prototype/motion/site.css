@@ -186,8 +186,7 @@ figure { margin: 0; }
 .writing-card--with-cover { padding: 0; align-items: stretch; gap: 0; }
 .writing-card-media { aspect-ratio: 16 / 9; background: #191d20; overflow: hidden; border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; }
 .writing-card-media img { width: 100%; height: 100%; object-fit: cover; }
-.writing-card-media .tilted-card-img { border-radius: 0; }
-.writing-card-media img[src$='/verisign-csrf-reward.png'] { width: 132% !important; max-width: none; object-fit: contain; }
+.writing-card-media img[src$='/verisign-csrf-reward.png'] { width: 132%; max-width: none; object-fit: contain; }
 .writing-card-media:has(img[src$='/apparmor-rce.png']) { background: #10151b; }
 .writing-card-media img[src$='/apparmor-rce.png'] { object-fit: contain; }
 .writing-card-content { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(19px, 3.4vw, 34px); }
@@ -446,6 +445,5 @@ footer { width: min(calc(100% - 2 * var(--edge)), var(--shell)); margin: clamp(4
 .cv-glare .hero-action > span { display: inline-flex; }
 @media (prefers-reduced-motion: reduce) {
   .portrait-halftone { display: none; }
-  .writing-card-media .tilted-card-inner { transform: none !important; }
   .cv-glare .glare-hover__glare { display: none; }
 }

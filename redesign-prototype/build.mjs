@@ -4,6 +4,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Award, Box, BriefcaseBusiness, ChevronDown, CodeXml, Eye, FileBadge, FlaskConical, GitFork, GraduationCap, Mail, Menu, Moon, Network, Send, ShieldCheck, Sun } from 'lucide-react';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -72,7 +73,7 @@ async function readFeaturedCovers() {
   return covers;
 }
 
-function redesignHome($, lang, covers) {
+function redesignHome($, lang, covers, archive) {
   $('#path').remove();
   const content = $('.hero-recruiter-content');
   const identity = $('.hero-identity-card');
@@ -110,14 +111,14 @@ function redesignHome($, lang, covers) {
     card.addClass('writing-card--with-cover');
     card.append($('<div class="writing-card-content"></div>').append(card.contents()));
     const cover = $('<img alt="" loading="lazy" decoding="async">').attr('src', image);
-    card.prepend($('<div class="writing-card-media"></div>').append(cover));
+    card.prepend($('<span class="writing-card-media"></span>').append(cover));
   });
   const writingGrid = $('.writing-featured-grid');
   const writeups = writingGrid.children('.writing-card');
+  const ru = lang === 'ru';
   if (writeups.length > 1) {
-    const ru = lang === 'ru';
     writingGrid.wrap(`<div class="writing-carousel" data-writing-carousel role="region" aria-label="${ru ? 'Избранные статьи' : 'Featured writeups'}" aria-roledescription="${ru ? 'карусель' : 'carousel'}"></div>`);
-    writingGrid.attr({ id: 'featured-writeups', tabindex: '0' });
+    writingGrid.attr('id', 'featured-writeups');
     const dots = writeups.map((index, el) => {
       const title = $(el).find('h3').text().trim();
       return `<button type="button" data-slide="${index}" aria-label="${escaped(title)}" aria-controls="featured-writeups"><span></span></button>`;
@@ -126,7 +127,18 @@ function redesignHome($, lang, covers) {
       <button type="button" data-previous aria-controls="featured-writeups" aria-label="${ru ? 'Предыдущая статья' : 'Previous writeup'}">${mark(ArrowLeft, 19)}</button>
       <div class="writing-carousel-dots">${dots}</div>
       <button type="button" data-next aria-controls="featured-writeups" aria-label="${ru ? 'Следующая статья' : 'Next writeup'}">${mark(ArrowRight, 19)}</button>
-    </div>`);
+    </div><p class="blog-sr-only" data-writing-status aria-live="polite"></p>`);
+  }
+  const articlePath = (href) => new URL(href, publicURL).pathname.replace(/\/+$/, '');
+  const pinned = new Set(writeups.find('h3 a').map((_, link) => articlePath($(link).attr('href'))).get());
+  const more = new Map();
+  for (const article of archive.get(ru ? 'ru' : 'en') || []) {
+    const path = articlePath(article.href);
+    if (!pinned.has(path)) more.set(path, article);
+  }
+  if (more.size) {
+    const rows = [...more.values()].map(({ title, href, meta }) => `<li><a href="${escaped(href)}"><span class="writing-index-title">${escaped(title)}</span><span class="writing-index-meta">${escaped(meta)}</span>${mark(ArrowUpRight, 16)}</a></li>`).join('');
+    $('#writing .writing-archive-link').before(`<section class="writing-index" aria-labelledby="writing-index-title"><h3 id="writing-index-title">${ru ? 'Другие статьи' : 'More writeups'}</h3><ul>${rows}</ul></section>`);
   }
   $('.contact-card').prepend(`<div class="contact-axis panel-axis" aria-hidden="true">${mark(Mail, 18)}</div>`);
   $('.contact-link').each((_, el) => {
@@ -140,9 +152,9 @@ function redesignHome($, lang, covers) {
   const experience = $('#experience > .container > h3');
   experience.replaceWith($('<div class="recruiter-section-heading"><h2 id="experience-title"></h2></div>').find('h2').text(experience.text()).end());
   $('#experience').attr('aria-labelledby', 'experience-title');
-  const archive = `${base}${lang === 'ru' ? 'ru/' : ''}blogs/`;
-  $('.writing-archive-link a, .writing-count-note a').attr('href', archive);
-  if (lang === 'ru') $('.disclosure-card--featured a[href^="/blogs/"]').attr('href', (_, href) => archive + href.slice('/blogs/'.length));
+  const archiveURL = `${base}${ru ? 'ru/' : ''}blogs/`;
+  $('.writing-archive-link a, .writing-count-note a').attr('href', archiveURL);
+  if (ru) $('.disclosure-card--featured a[href^="/blogs/"]').attr('href', (_, href) => archiveURL + href.slice('/blogs/'.length));
 }
 
 async function readArchive() {
@@ -225,7 +237,7 @@ function redesignBlog($, lang, archive) {
   });
 }
 
-function transform(html, covers, archive) {
+function transform(html, covers, archive, assetVersion) {
   const $ = load(html);
   if (!$('#profileHeader').length) {
     const refresh = $('meta[http-equiv=refresh]');
@@ -244,7 +256,7 @@ function transform(html, covers, archive) {
   $('style, link[rel="stylesheet"], link[rel="preconnect"], link[rel="preload"][href*="fonts.googleapis"], #search-content, noscript:has(img[src*="countapi"])').remove();
   $('img').filter((_, el) => $(el).attr('src') === '/images/me-avatar.png').attr('src', '/prototype-assets/portrait.webp');
   redesignHeader($, lang);
-  if (home) redesignHome($, lang, covers);
+  if (home) redesignHome($, lang, covers, archive);
   else redesignBlog($, lang, archive);
   $('i[class]').not('.blog-prose i').each((_, el) => {
     const icon = (($(el).attr('class') || '').split(/\s+/).findLast(name => name.startsWith('fa-')) || '').slice(3);
@@ -257,8 +269,8 @@ function transform(html, covers, archive) {
     const attr = $(el).attr('href') === undefined ? 'src' : 'href';
     $(el).attr(attr, localURL($(el).attr(attr)));
   });
-  $('head').append(`${theme}<link rel="stylesheet" href="${base}prototype-assets/main.css">`);
-  $('body').append(`<script type="module" src="${base}prototype-assets/main.js"></script>`);
+  $('head').append(`${theme}<link rel="stylesheet" href="${base}prototype-assets/main.css?v=${assetVersion}">`);
+  $('body').append(`<script type="module" src="${base}prototype-assets/main.js?v=${assetVersion}"></script>`);
   if (article && code) {
     for (const script of scripts) {
       const src = escaped(localURL($(script).attr('src')));
@@ -282,14 +294,19 @@ await cp(source, stage, { recursive: true, filter: (path) => {
   if (/^(?:bootstrap-5|fontawesome-6|css)(?:\/|$)/.test(rel)) return false;
   return !/^js\/(?!terminal\.js$)/.test(rel);
 } });
+const assets = join(stage, 'prototype-assets');
+await build({ absWorkingDir: root, entryPoints: ['motion/main.jsx'], bundle: true, minify: true, format: 'esm', target: ['es2022', 'safari16.4'], jsx: 'automatic', outfile: join(assets, 'main.js'), loader: { '.woff2': 'file', '.woff': 'file' }, assetNames: 'fonts/[name]-[hash]', legalComments: 'external' });
+const assetVersion = createHash('sha256')
+  .update(await readFile(join(assets, 'main.js')))
+  .update(await readFile(join(assets, 'main.css')))
+  .digest('hex').slice(0, 12);
 for (const file of await readdir(stage, { recursive: true })) {
   if (!file.endsWith('.html') || file.startsWith('viewer/')) continue;
   const path = join(stage, file);
   const html = await readFile(path, 'utf8');
-  const redesigned = transform(html, covers, archive);
+  const redesigned = transform(html, covers, archive, assetVersion);
   if (html !== redesigned) await writeFile(path, redesigned);
 }
-await build({ absWorkingDir: root, entryPoints: ['motion/main.jsx'], bundle: true, minify: true, format: 'esm', target: ['es2022', 'safari16.4'], jsx: 'automatic', outfile: join(stage, 'prototype-assets/main.js'), loader: { '.woff2': 'file', '.woff': 'file' }, assetNames: 'fonts/[name]-[hash]', legalComments: 'external' });
 await cp(join(root, 'assets/portrait.webp'), join(stage, 'prototype-assets/portrait.webp'));
 await cp(join(root, 'motion/React-Bits-LICENSE.md'), join(stage, 'prototype-assets/React-Bits-LICENSE.md'));
 if (publicURL.hostname !== 'mahmoudouf.com') await rm(join(stage, 'CNAME'), { force: true });

@@ -1,6 +1,5 @@
 import { createRoot } from 'react-dom/client';
 import CountUp from './vendor/CountUp.jsx';
-import TiltedCard from './vendor/TiltedCard.jsx';
 
 export function animateProofCounts() {
   const locale = document.documentElement.lang === 'ru' ? 'ru-RU' : 'en-US';
@@ -41,24 +40,4 @@ export function decryptTagline(preference) {
     }
     render();
   }, 32);
-}
-
-export function tiltResearchCovers() {
-  const preference = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  if (!preference.matches) return;
-  const photos = document.querySelectorAll('.writing-card-media > img');
-  if (!photos.length) return;
-  const observer = new IntersectionObserver(async (entries) => {
-    for (const { target: photo, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      observer.unobserve(photo);
-      try { await photo.decode(); } catch { continue; }
-      if (!preference.matches) continue;
-      createRoot(photo.parentElement).render(
-        <TiltedCard imageSrc={photo.getAttribute('src')} altText="" containerHeight="100%" imageHeight="100%"
-          imageWidth="100%" rotateAmplitude={8} scaleOnHover={1.045} showMobileWarning={false} showTooltip={false} />
-      );
-    }
-  }, { rootMargin: '180px' });
-  photos.forEach((photo) => observer.observe(photo));
 }

@@ -7,7 +7,7 @@ import { useMotionValueEvent, useReducedMotion } from 'motion/react';
 import Spotlight from './Spotlight.jsx';
 import GlareHover from './vendor/GlareHover.jsx';
 import { enhanceArticleImages, revealCardRows, revealPortrait } from './enhancements.jsx';
-import { animateProofCounts, decryptTagline, tiltResearchCovers } from './ReactBits.jsx';
+import { animateProofCounts, decryptTagline } from './ReactBits.jsx';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/onest';
 import '@fontsource/ibm-plex-mono/latin-400.css';
@@ -90,7 +90,6 @@ if (allowMotion.matches) {
   revealCardRows(allowMotion);
   animateProofCounts();
   decryptTagline(allowMotion);
-  tiltResearchCovers();
   blurReveal('.recruiter-section-heading h2, .contact-card h2', allowMotion);
   magnetize('.hero-action-secondary, .contact-link-primary');
   const glare = document.querySelector('[data-glare-action]');

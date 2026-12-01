@@ -59,20 +59,18 @@ export async function revealPortrait(preference) {
 }
 
 export function revealCardRows(preference) {
-  const cards = [...document.querySelectorAll('.disclosures-grid > .disclosure-card, .writing-featured-grid > .writing-card')];
+  const cards = [...document.querySelectorAll('.disclosures-grid > .disclosure-card')];
   if (!cards.length) return;
   const pending = new Set(cards);
   const observer = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting || !pending.has(target)) continue;
       const row = [...target.parentElement.children].filter((card) => pending.has(card) && card.offsetTop === target.offsetTop);
-      row.forEach((card, index) => {
+      row.forEach((card) => {
         observer.unobserve(card);
         pending.delete(card);
         if (!preference.matches) return;
-        const delay = row.length === 3 && index !== 1 ? 90 : 0;
-        card.dataset.rowEntrance = String(delay);
-        card.animate([{ opacity: .66, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 495, delay, easing: ease, fill: 'backwards' });
+        card.animate([{ opacity: .66, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 495, easing: ease });
       });
     }
   }, { threshold: .14 });
