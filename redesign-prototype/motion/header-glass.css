@@ -1,0 +1,43 @@
+.header-frame {
+  --lens-fill: rgb(255 254 250 / .58);
+  --lens-highlight: rgb(255 255 255 / .8);
+  --lens-rim: rgb(43 75 60 / .28);
+  --lens-shadow: rgb(26 47 37 / .14);
+  border-radius: 20px;
+}
+[data-theme='dark'] .header-frame {
+  --lens-fill: rgb(14 26 20 / .66);
+  --lens-highlight: rgb(231 250 237 / .27);
+  --lens-rim: rgb(177 218 191 / .24);
+  --lens-shadow: rgb(0 0 0 / .29);
+}
+.header-glass-layer {
+  --glass-fallback-fill: transparent;
+  --glass-fallback-shadow: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.header-glass-layer:empty {
+  -webkit-backdrop-filter: blur(14px) saturate(155%);
+  backdrop-filter: blur(14px) saturate(155%);
+}
+.header-glass-layer::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  border-radius: inherit;
+  background: var(--lens-fill);
+  box-shadow: inset 0 1px 1px var(--lens-highlight), inset 0 0 0 1px var(--lens-rim), 0 9px 24px -8px var(--lens-shadow);
+}
+.header-glass-layer:has([data-glass-renderer='refractive'])::after { box-shadow: none; }
+.header-glass-surface { display: block; }
+.header-glass-spacer { display: block; }
+.header-frame :is(.nav-motion a, .locale-switch a) { color: var(--text); }
+.header-frame .locale-switch { background: color-mix(in srgb, var(--panel) 55%, transparent); }
+.header-frame .nav-highlight { background: color-mix(in srgb, var(--accent-soft) 80%, transparent); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header-glass-layer::after { background: color-mix(in srgb, var(--paper-solid) 91%, transparent); }
+}

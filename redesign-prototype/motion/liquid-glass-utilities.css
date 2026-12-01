@@ -1,0 +1,15 @@
+/* liquid-glass-react ships Tailwind class names in its markup but no CSS. Tailwind does not scan node_modules by
+   default, so these may be missing even in a Tailwind project. :where() keeps specificity at 0 so real Tailwind
+   output or your own rules still win. Import once, anywhere. */
+:where(.relative) { position: relative; }
+:where(.bg-black) { background-color: #000; }
+:where(.text-white) { color: #fff; }
+:where(.cursor-pointer) { cursor: pointer; }
+:where(.pointer-events-none) { pointer-events: none; }
+:where(.mix-blend-overlay) { mix-blend-mode: overlay; }
+:where(.opacity-0) { opacity: 0; }
+:where(.opacity-20) { opacity: 0.2; }
+:where(.opacity-100) { opacity: 1; }
+:where(.transition-all) { transition-property: all; transition-timing-function: cubic-bezier(.4, 0, .2, 1); transition-duration: .15s; }
+:where(.duration-150) { transition-duration: .15s; }
+:where(.ease-in-out) { transition-timing-function: cubic-bezier(.4, 0, .2, 1); }

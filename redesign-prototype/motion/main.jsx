@@ -14,6 +14,7 @@ import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/cyrillic-400.css';
 import { blurReveal, dotField, linkHeadings, magnetize, trackContents } from './reading.jsx';
 import './site.css';
+import { enhanceHeaderGlass } from './header-glass.jsx';
 import { enhanceWriteupCarousel } from './writeups.js';
 import './reading.css';
 import './writeups.css';
@@ -59,6 +60,7 @@ function SectionLinks({ links }) {
   );
 }
 
+enhanceHeaderGlass();
 const nav = document.querySelector('[data-nav-links]');
 if (nav) {
   const links = [...nav.querySelectorAll('a')].map((link) => ({ href: link.getAttribute('href'), id: link.hash.slice(1), label: link.textContent }));

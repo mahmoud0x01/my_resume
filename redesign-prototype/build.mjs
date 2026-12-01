@@ -43,7 +43,7 @@ function redesignHeader($, lang) {
   const switchLabel = ru ? 'Переключить цветовую тему' : 'Toggle color theme';
   const navLabel = ru ? 'Навигация' : 'Navigation';
   $('#profileHeader').replaceWith(`<header class="prototype-header"><a href="#main-content" class="skip-link">${ru ? 'К содержанию' : 'Skip to content'}</a>
-    <div class="header-frame"><a class="wordmark" href="${home}">${mark(CodeXml, 18)}<span>Mahmoud Ouf</span></a>
+    <div class="header-frame"><div class="header-glass-layer" data-header-glass aria-hidden="true"></div><a class="wordmark" href="${home}">${mark(CodeXml, 18)}<span>Mahmoud Ouf</span></a>
       <nav class="section-navigation" aria-label="${navLabel}"><div class="nav-motion" data-nav-links>${links}</div></nav>
       <div class="header-controls"><div class="locale-switch" role="group" aria-label="${ru ? 'Язык' : 'Language'}">${locales}</div>
       <button class="theme-button" data-theme-button type="button" aria-label="${switchLabel}" aria-pressed="false">${mark(Moon, 17, 'icon-moon')}${mark(Sun, 17, 'icon-sun')}</button></div>
@@ -305,6 +305,7 @@ for (const file of await readdir(stage, { recursive: true })) {
 }
 await cp(join(root, 'assets/portrait.webp'), join(stage, 'prototype-assets/portrait.webp'));
 await cp(join(root, 'motion/React-Bits-LICENSE.md'), join(stage, 'prototype-assets/React-Bits-LICENSE.md'));
+await cp(join(root, 'node_modules/liquid-glass-react/LICENSE'), join(stage, 'prototype-assets/Liquid-Glass-LICENSE.txt'));
 if (publicURL.hostname !== 'mahmoudouf.com') await rm(join(stage, 'CNAME'), { force: true });
 await writeFile(join(stage, '.nojekyll'), '');
 await rm(output, { recursive: true, force: true });
