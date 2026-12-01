@@ -95,10 +95,11 @@ CONTENT = {
                 "Software Engineer Intern",
                 ", National Research Tomsk State University",
                 [
-                    "\u2022 Built and shipped two MVPs across the full SDLC (requirements elicitation through delivery) "
-                    "for university research projects, turning research workflows into documented software tooling.",
-                    "\u2022 Authored technical documentation and 12 UML/system diagrams (component and activity) during "
-                    "requirements and design phases, clarifying component boundaries for review and handover.",
+                    "\u2022 Shipped two MVPs end-to-end across the SDLC for university research projects\u2014a ticket "
+                    "management system and a collaborative document editor with parallel editing, real-time sync, "
+                    "and access control.",
+                    "\u2022 Created technical documentation and 12 UML diagrams (class, sequence, component, and "
+                    "activity) to map architecture, interaction flows, and system boundaries for handover.",
                 ],
             ),
             (
@@ -121,10 +122,12 @@ CONTENT = {
                 "Independent Security Researcher (Bug Bounty)",
                 "",
                 [
-                    "\u2022 Investigated OAuth flows, authentication/session handling, and authorization logic (IDOR, CSRF, "
-                    "XSS, Broken Access Control (BAC), Server-Side Injection (SSI), token reuse) across public bug "
-                    "bounty web and mobile apps (Verisign, DigitalOcean, Pinterest, Dell), reporting 20+ validated "
-                    "issues\u2014including a $1,000 Verisign OAuth CSRF-to-ATO\u2014with step-by-step PoCs and fix guidance.",
+                    "\u2022 Investigated public web and mobile bug bounty targets (including Verisign, DigitalOcean, "
+                    "Pinterest, and Dell), uncovering flaws in authentication/session management and OAuth flows "
+                    "(CSRF and token reuse), authorization (IDOR and broken access control), and input-handling/"
+                    "injection issues (XSS, SSI). Reported 20+ validated issues ranging from P4 to P1, including an "
+                    "OAuth CSRF leading to account takeover (ATO) on Verisign, with reproducible PoCs and remediation "
+                    "guidance.",
                 ],
             ),
         ],
@@ -213,11 +216,12 @@ CONTENT = {
                 "Стажёр, инженер-программист",
                 ", Национальный исследовательский Томский государственный университет",
                 [
-                    "\u2022 Разработал и довёл до релиза два MVP по полному жизненному циклу ПО (от сбора требований до "
-                    "сдачи) для университетских исследовательских проектов, переведя исследовательские задачи в "
-                    "документированные программные инструменты.",
-                    "\u2022 Подготовил техническую документацию и 12 диаграмм (UML, компонентные и активности) на "
-                    "этапах сбора требований и проектирования, зафиксировав границы компонентов для ревью и передачи.",
+                    "\u2022 Разработал и выпустил два MVP по полному жизненному циклу ПО (SDLC) для университетских "
+                    "исследовательских проектов — систему управления тикетами и редактор для совместной работы с "
+                    "документами с параллельным редактированием, синхронизацией в реальном времени и разграничением доступа.",
+                    "\u2022 Подготовил техническую документацию и 12 UML-диаграмм (классов, последовательностей, "
+                    "компонентов и активностей) для описания архитектуры, потоков взаимодействия и границ систем "
+                    "перед передачей.",
                 ],
             ),
             (
@@ -241,11 +245,12 @@ CONTENT = {
                 "Независимый исследователь безопасности (Bug Bounty)",
                 "",
                 [
-                    "\u2022 Исследовал процессы OAuth, обработку аутентификации/сессий и логику авторизации (IDOR, CSRF, "
-                    "XSS, Broken Access Control (BAC), Server-Side Injection (SSI), повторное использование токенов) "
-                    "в веб- и мобильных приложениях на публичных программах bug bounty (Verisign, DigitalOcean, "
-                    "Pinterest, Dell), сдав 20+ подтверждённых отчётов — включая CSRF с захватом аккаунта в Verisign "
-                    "($1\u00a0000) — с пошаговыми PoC и рекомендациями по исправлению.",
+                    "\u2022 Исследовал публичные веб- и мобильные цели в программах bug bounty (включая Verisign, "
+                    "DigitalOcean, Pinterest и Dell), выявляя уязвимости в аутентификации/управлении сессиями и "
+                    "процессах OAuth (CSRF и повторное использование токенов), авторизации (IDOR и нарушения контроля "
+                    "доступа) и обработке ввода/инъекциях (XSS, SSI). Сдал 20+ подтверждённых отчётов уровней от P4 "
+                    "до P1, включая OAuth CSRF с захватом аккаунта (ATO) в Verisign, с воспроизводимыми PoC и "
+                    "рекомендациями по исправлению.",
                 ],
             ),
         ],

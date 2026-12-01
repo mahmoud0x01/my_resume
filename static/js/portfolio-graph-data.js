@@ -230,9 +230,9 @@ var PORTFOLIO_DATA = (function () {
             id: 'exp-tsu', type: 'experience', cat: 'experience',
             name: 'Software Engineer Intern', icon: 'fas fa-code-branch',
             subtitle: 'Tomsk State University',
-            date: 'Feb 2025',
+            date: 'Feb 2025 – Jun 2026',
             companyUrl: 'https://www.tsu.ru',
-            content: 'Software engineering work on university research projects spanning implementation, architecture, and documentation. Created UML, component, and activity diagrams and participated in the full software development lifecycle.',
+            content: 'Shipped two MVPs end-to-end across the SDLC for university research projects—a ticket management system and a collaborative document editor with parallel editing, real-time sync, and access control. Created technical documentation and 12 UML diagrams (class, sequence, component, and activity) to map architecture, interaction flows, and system boundaries for handover.',
             relatedSkills: ['python', 'linux'],
         },
         {
@@ -243,6 +243,15 @@ var PORTFOLIO_DATA = (function () {
             companyUrl: 'https://bastion-tech.ru/',
             content: 'Completed Penetration Testing & Application Security internship track: company-led lectures, CTF challenges, vulnerability-exploitation lab work. Conducted a research project analyzing web application cache-attack techniques. Ranked Top 5 of 100 in internal penetration-testing and privilege-escalation challenges.',
             relatedSkills: ['redteam', 'privesc', 'vulnassess', 'linux', 'netsec', 'websec'],
+        },
+        {
+            id: 'exp-bugbounty', type: 'experience', cat: 'experience',
+            name: 'Independent Security Researcher (Bug Bounty)', icon: 'fas fa-bug',
+            subtitle: 'Public Web & Mobile Programs',
+            date: '2018 – 2021',
+            companyUrl: 'https://bugcrowd.com/h/mahmoud_adel',
+            content: 'Investigated public web and mobile bug bounty targets (including Verisign, DigitalOcean, Pinterest, and Dell), uncovering flaws in authentication/session management and OAuth flows (CSRF and token reuse), authorization (IDOR and broken access control), and input-handling/injection issues (XSS, SSI). Reported 20+ validated issues ranging from P4 to P1, including an OAuth CSRF leading to account takeover (ATO) on Verisign, with reproducible PoCs and remediation guidance.',
+            relatedSkills: ['websec', 'vulnassess', 'owasp', 'burpsuite'],
         },
     ];
 
