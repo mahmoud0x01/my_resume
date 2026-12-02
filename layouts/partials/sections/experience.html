@@ -8,7 +8,10 @@
             <div class="timeline-item {{ if eq $index 0 }}timeline-item--first{{ end }}">
                 <!-- Left: date + company -->
                 <div class="timeline-left">
-                    <span class="timeline-date">{{ $job.date }}</span>
+                    <div class="timeline-date">
+                        {{ $job.date }}
+                        {{ with $job.duration }}<br><span class="timeline-duration">{{ . }}</span>{{ end }}
+                    </div>
                     {{ if $element.companyUrl }}
                      <a href="{{ $element.companyUrl }}" target="_blank" rel="noopener noreferrer" class="timeline-company">{{ $element.company }}</a>
                     {{ else if $element.company }}

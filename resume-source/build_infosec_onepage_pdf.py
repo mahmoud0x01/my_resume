@@ -91,7 +91,7 @@ CONTENT = {
         "exp": [
             (
                 "Feb 2025 - Jun 2026",
-                None,
+                "(1 yr 4 mos)",
                 "Software Engineer Intern",
                 ", National Research Tomsk State University",
                 [
@@ -118,7 +118,7 @@ CONTENT = {
             ),
             (
                 "2018 - 2021",
-                None,
+                "(approx. 3 yrs)",
                 "Independent Security Researcher (Bug Bounty)",
                 "",
                 [
@@ -212,7 +212,7 @@ CONTENT = {
         "exp": [
             (
                 "фев. 2025 – июнь 2026",
-                None,
+                "(1 год 4 мес.)",
                 "Стажёр, инженер-программист",
                 ", Национальный исследовательский Томский государственный университет",
                 [
@@ -241,7 +241,7 @@ CONTENT = {
             ),
             (
                 "2018 – 2021",
-                None,
+                "(около 3 лет)",
                 "Независимый исследователь безопасности (Bug Bounty)",
                 "",
                 [

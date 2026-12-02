@@ -58,6 +58,7 @@ languages:
             jobs:
               - name: "Стажёр, инженер-программист"
                 date: "фев. 2025 – июнь 2026"
+                duration: "(1 год 4 мес.)"
                 content: |
                   - Разработал и выпустил два MVP по полному жизненному циклу ПО (SDLC) для университетских исследовательских проектов — систему управления тикетами и редактор для совместной работы с документами с параллельным редактированием, синхронизацией в реальном времени и разграничением доступа.
                   - Подготовил техническую документацию и 12 UML-диаграмм (классов, последовательностей, компонентов и активностей) для описания архитектуры, потоков взаимодействия и границ систем перед передачей.
@@ -65,7 +66,8 @@ languages:
             companyUrl: "https://bastion-tech.ru/"
             jobs:
               - name: "Стажёр по тестированию на проникновение и безопасности приложений"
-                date: "июль – сентябрь 2024 (2 месяца)"
+                date: "июль – сентябрь 2024"
+                duration: "(2 месяца)"
                 content: |
                   - Тестировал веб-приложения и сетевую инфраструктуру с помощью Burp Suite и инструментов сетевой разведки для выявления уязвимостей и ошибок логики, оформляя воспроизводимые PoC и рекомендации по устранению.
                   - Проанализировал техники атак на кэширование веб-приложений, задокументировав условия эксплуатации, влияние на безопасность и меры защиты.
@@ -75,6 +77,7 @@ languages:
           - jobs:
               - name: "Независимый исследователь безопасности (Bug Bounty)"
                 date: "2018 – 2021"
+                duration: "(около 3 лет)"
                 content: |
                   - Исследовал публичные веб- и мобильные цели в программах bug bounty (включая Verisign, DigitalOcean, Pinterest и Dell), выявляя уязвимости в аутентификации/управлении сессиями и процессах OAuth (CSRF и повторное использование токенов), авторизации (IDOR и нарушения контроля доступа) и обработке ввода/инъекциях (XSS, SSI).
                   - Сдал 20+ подтверждённых отчётов уровней от P4 до P1, включая OAuth CSRF с захватом аккаунта (ATO) в Verisign, с воспроизводимыми PoC и рекомендациями по исправлению.
@@ -365,6 +368,7 @@ params:
         jobs:
           - name: "Software Engineer Intern"
             date: "Feb 2025 - Jun 2026"
+            duration: "(1 yr 4 mos)"
             content: |
               - Shipped two MVPs end-to-end across the SDLC for university research projects—a ticket management system and a collaborative document editor with parallel editing, real-time sync, and access control.
               - Created technical documentation and 12 UML diagrams (class, sequence, component, and activity) to map architecture, interaction flows, and system boundaries for handover.
@@ -373,7 +377,8 @@ params:
         companyUrl: "https://bastion-tech.ru/"
         jobs:
           - name: "Penetration Testing & Application Security Intern"
-            date: "Jul 2024 - Sep 2024 (2 mos)"
+            date: "Jul 2024 - Sep 2024"
+            duration: "(2 mos)"
             content: |
               - Assessed web applications and network infrastructure using Burp Suite and network enumeration tooling to identify vulnerabilities and logic flaws, delivering reproducible PoCs and remediation guidance.
               - Researched web application cache-attack techniques, documenting exploitable caching conditions, security impact, and defensive mitigations.
@@ -384,6 +389,7 @@ params:
       - jobs:
           - name: "Independent Security Researcher (Bug Bounty)"
             date: "2018 - 2021"
+            duration: "(approx. 3 yrs)"
             content: |
               - Investigated public web and mobile bug bounty targets (including Verisign, DigitalOcean, Pinterest, and Dell), uncovering flaws in authentication/session management and OAuth flows (CSRF and token reuse), authorization (IDOR and broken access control), and input-handling/injection issues (XSS, SSI).
               - Reported 20+ validated issues ranging from P4 to P1, including an OAuth CSRF leading to account takeover (ATO) on Verisign, with reproducible PoCs and remediation guidance.
