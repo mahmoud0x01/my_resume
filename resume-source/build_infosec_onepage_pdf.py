@@ -71,11 +71,10 @@ CONTENT = {
         "lbl_summary": ["SUMMARY"],
         "summary": [
             "Software Engineering graduate and offensive security practitioner specializing in web and API "
-            "exploitation, application logic flaws, and privilege escalation. Proven track record across 20+ "
-            "Bugcrowd Hall of Fame acknowledgments (including Verisign, DigitalOcean, Pinterest, and Dell), "
-            "Top 0.55% on Hack The Box, and Top 5/100 in Bastion Security\u2019s internal pentesting and "
-            "privilege-escalation CTF. Committed to practical, reproducible PoCs and concrete remediation "
-            "guidance grounded in how application architectures actually operate."
+            "exploitation, application logic flaws, and privilege escalation. Recognized with 20+ Bugcrowd "
+            "Hall of Fame acknowledgments (including Verisign, DigitalOcean, Pinterest and Dell), ranked in "
+            "the Top 0.55% on Hack The Box, and placed Top 5/100 in Bastion Security’s internal pentesting and "
+            "privilege-escalation CTF."
         ],
         "lbl_skills": ["SKILLS"],
         "skills": [
@@ -190,13 +189,11 @@ CONTENT = {
         ],
         "lbl_summary": ["О СЕБЕ"],
         "summary": [
-            "Выпускник по направлению «Программная инженерия» и практик наступательной безопасности со "
-            "специализацией в эксплуатации веб-приложений и API, уязвимостях логики приложений и повышении "
-            "привилегий. Подтверждённый опыт: 20+ отметок в Bugcrowd Hall of Fame (включая Verisign, "
-            "DigitalOcean, Pinterest и Dell), топ 0,55% на Hack The Box и топ-5 из 100 во внутреннем CTF "
-            "компании Bastion Security по пентесту и повышению привилегий. Нацелен на подготовку практических, "
-            "воспроизводимых PoC и конкретных рекомендаций по устранению уязвимостей с учётом реальной "
-            "архитектуры приложений."
+            "Выпускник направления «Программная инженерия» и практик наступательной безопасности. "
+            "Специализируюсь на эксплуатации уязвимостей веб-приложений и API, поиске ошибок в логике "
+            "приложений и повышении привилегий. Получил 20+ упоминаний в Bugcrowd Hall of Fame (в том числе "
+            "от Verisign, DigitalOcean, Pinterest и Dell), вошёл в топ-0,55% на Hack The Box и в топ-5 из "
+            "100 участников внутреннего CTF Bastion Security по пентесту и повышению привилегий."
         ],
         "lbl_skills": ["НАВЫКИ"],
         "skills": [
