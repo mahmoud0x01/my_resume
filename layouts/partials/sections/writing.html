@@ -17,7 +17,7 @@
         <div class="writing-featured-grid">
             {{ with $featured1 }}
             <article class="writing-card writing-card--featured writing-card--with-cover">
-                <span class="writing-card-media"><img src="{{ "images/research-covers/verisign.webp" | relURL }}" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+                <span class="writing-card-media"><img src="{{ "images/research-covers/verisign-disclosure.webp" | relURL }}" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
                 <span class="writing-featured-badge">{{ i18n "writingFeaturedBadge1" | default "Featured · Bug Bounty · $1,000" | safeHTML }}</span>
                 <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format $dateFormat }}</time>
                 <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
@@ -30,7 +30,7 @@
             {{ end }}
             {{ with $featured2 }}
             <article class="writing-card writing-card--featured writing-card--with-cover">
-                <span class="writing-card-media"><img src="{{ "images/research-covers/apparmor.webp" | relURL }}" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+                <span class="writing-card-media"><img src="{{ "images/research-covers/apparmor-containment.webp" | relURL }}" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
                 <span class="writing-featured-badge">{{ i18n "writingFeaturedBadge2" | default "Featured · Blue-team defense" }}</span>
                 <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format $dateFormat }}</time>
                 <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
@@ -43,7 +43,7 @@
             {{ end }}
             {{ with $featured3 }}
             <article class="writing-card writing-card--featured writing-card--with-cover">
-                <span class="writing-card-media"><img src="{{ "images/research-covers/elk.webp" | relURL }}" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+                <span class="writing-card-media"><img src="{{ "images/research-covers/elk-detections.webp" | relURL }}" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
                 <span class="writing-featured-badge">{{ i18n "writingFeaturedBadge3" | default "Featured · SOC · Detection Engineering" }}</span>
                 <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format $dateFormat }}</time>
                 <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
