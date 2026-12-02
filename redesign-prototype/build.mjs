@@ -52,29 +52,12 @@ function redesignHeader($, lang) {
   $('footer .footer-inner').replaceWith(`<div class="footer-socials">${social}</div>`);
 }
 
-async function readFeaturedCovers() {
-  const covers = new Map();
-  for (const home of ['index.html', 'ru/index.html']) {
-    const $ = load(await readFile(join(source, home), 'utf8'));
-    const links = $('.writing-card h3 a').map((_, link) => $(link).attr('href')).get();
-    for (const href of links) {
-      const url = new URL(href, publicURL);
-      if (url.origin !== publicURL.origin || !url.pathname.startsWith(base) || covers.has(url.pathname)) continue;
-      const article = await readFile(join(source, url.pathname.slice(base.length), 'index.html'), 'utf8');
-      const image = load(article)('.blog-featured-image img').attr('src');
-      if (image) covers.set(url.pathname, image);
-    }
-  }
-  return covers;
-}
-
-function redesignHome($, lang, covers, archive) {
+function redesignHome($, lang, archive) {
   $('#path').remove();
   const content = $('.hero-recruiter-content');
   const identity = $('.hero-identity-card');
   const portrait = identity.find('.hero-portrait');
-  const eyebrow = content.find('.hero-eyebrow');
-  eyebrow.before($('<div class="portrait-frame panel-axis"></div>').append(portrait));
+  content.find('#hero-title').before($('<div class="portrait-frame panel-axis"></div>').append(portrait));
   const stage = $('<div class="hero-stage"></div>');
   content.prepend(stage.append(content.children().not('.hero-cards-page')));
   identity.find('.identity-card-meta, .identity-card-name, .identity-card-role').remove();
@@ -99,15 +82,10 @@ function redesignHome($, lang, covers, archive) {
   $('.hero-micro-links a').append(mark(ArrowUpRight, 12));
   $('.hero-action, .hero-cards-page a').removeAttr('onclick');
   $('.disclosure-card, .cred-card, .hero-cards-page .card').attr('data-spotlight', '');
-  $('.writing-card').each((_, el) => {
+  $('.writing-card--with-cover').each((_, el) => {
     const card = $(el);
-    const href = card.find('h3 a').attr('href');
-    const image = href && covers.get(new URL(href, publicURL).pathname);
-    if (!image) return;
-    card.addClass('writing-card--with-cover');
-    card.append($('<div class="writing-card-content"></div>').append(card.contents()));
-    const cover = $('<img alt="" loading="lazy" decoding="async">').attr('src', image);
-    card.prepend($('<span class="writing-card-media"></span>').append(cover));
+    const copy = card.contents().not('.writing-card-media');
+    card.append($('<div class="writing-card-content"></div>').append(copy));
   });
   const writingGrid = $('.writing-featured-grid');
   const writeups = writingGrid.children('.writing-card');
@@ -233,7 +211,7 @@ function redesignBlog($, lang, archive) {
   });
 }
 
-function transform(html, covers, archive, assetVersion) {
+function transform(html, archive, assetVersion) {
   const $ = load(html);
   if (!$('#profileHeader').length) {
     const refresh = $('meta[http-equiv=refresh]');
@@ -252,7 +230,7 @@ function transform(html, covers, archive, assetVersion) {
   $('style, link[rel="stylesheet"], link[rel="preconnect"], link[rel="preload"][href*="fonts.googleapis"], #search-content, noscript:has(img[src*="countapi"])').remove();
   $('img').filter((_, el) => $(el).attr('src') === '/images/me-avatar.png').attr('src', '/prototype-assets/portrait.webp');
   redesignHeader($, lang);
-  if (home) redesignHome($, lang, covers, archive);
+  if (home) redesignHome($, lang, archive);
   else redesignBlog($, lang, archive);
   $('i[class]').not('.blog-prose i').each((_, el) => {
     const icon = (($(el).attr('class') || '').split(/\s+/).findLast(name => name.startsWith('fa-')) || '').slice(3);
@@ -282,7 +260,6 @@ execFileSync(process.env.HUGO_BIN || 'hugo', [
   '--source', project, '--destination', source, '--baseURL', publicURL.href,
   '--cacheDir', join(cache, 'hugo'), '--noBuildLock',
 ], { env: { ...process.env, HUGO_RESOURCEDIR: join(cache, 'hugo-resources') }, stdio: 'inherit' });
-const covers = await readFeaturedCovers();
 const archive = await readArchive();
 await rm(stage, { recursive: true, force: true });
 await cp(source, stage, { recursive: true, filter: (path) => {
@@ -300,7 +277,7 @@ for (const file of await readdir(stage, { recursive: true })) {
   if (!file.endsWith('.html') || file.startsWith('viewer/')) continue;
   const path = join(stage, file);
   const html = await readFile(path, 'utf8');
-  const redesigned = transform(html, covers, archive, assetVersion);
+  const redesigned = transform(html, archive, assetVersion);
   if (html !== redesigned) await writeFile(path, redesigned);
 }
 await cp(join(root, 'assets/portrait.webp'), join(stage, 'prototype-assets/portrait.webp'));

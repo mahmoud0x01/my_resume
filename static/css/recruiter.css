@@ -84,8 +84,7 @@ button:focus-visible {
 }.hero-recruiter-content {
     min-width: 0;
     max-width: 760px;
-}.hero-eyebrow,
-.hero-section-kicker,
+}.hero-section-kicker,
 .section-kicker {
     margin: 0 0 0.85rem;
     color: var(--recruiter-muted) !important;
@@ -95,8 +94,6 @@ button:focus-visible {
     letter-spacing: 0.13em;
     line-height: 1.4;
     text-transform: uppercase;
-}.hero-eyebrow {
-    color: var(--recruiter-accent) !important;
 }.hero-status-chip {
     display: inline-flex;
     align-items: center;

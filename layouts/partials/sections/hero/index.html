@@ -13,10 +13,6 @@
 
     <div class="hero-recruiter-shell">
         <div class="hero-recruiter-content">
-            {{ $eyebrow := .Site.Params.hero.intro | default "OPEN TO WORK · SECURITY ENGINEERING" }}
-            {{ $eyebrow = replace $eyebrow "JUNIOR SECURITY" "SECURITY ENGINEERING" }}
-            {{ $eyebrow = replace $eyebrow "Junior security" "Security Engineering" }}
-            <p class="hero-eyebrow">{{ $eyebrow }}</p>
             <h1 id="hero-title">{{ .Site.Params.hero.title | default "Mahmoud Ouf" }}</h1>
             <p class="hero-role-line" aria-label="Role">{{ .Site.Params.hero.subtitle | default (i18n "heroSubtitle" | default "Junior Penetration Tester") }}</p>
 

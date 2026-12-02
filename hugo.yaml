@@ -24,7 +24,6 @@ languages:
       description: "Junior специалист по анализу защищённости (пентест) — тестирование на проникновение, баг-баунти, ответственное раскрытие, исследования безопасности"
       keywords: "прикладная безопасность, наступательная безопасность, инженерия безопасности, тестирование на проникновение, soc аналитик, siem, elk stack, splunk, реагирование на инциденты, облачная безопасность, aws iam, цифровая криминалистика, поиск угроз, sigma, yara, mitre attack, ответственное раскрытие, исследование безопасности, баг-баунти, Hall of Fame, Bastion CTF, AppArmor RCE, CSRF OAuth, Verisign, Linux Windows AD"
       hero:
-        intro: "ОТКРЫТ К ПРЕДЛОЖЕНИЯМ · ИНЖЕНЕРИЯ БЕЗОПАСНОСТИ"
         title: "Махмуд Оуф"
         subtitle: "Junior специалист по анализу защищённости (пентест) | Бакалавр программной инженерии"
         supportingAreas: "Web/API Security · Network Assessment · Linux & Systems"
@@ -240,7 +239,6 @@ params:
   # Hero
   hero:
     enable: true
-    intro: "OPEN TO WORK · SECURITY ENGINEERING"
     title: "Mahmoud Ouf"
     subtitle: "Application Security & Offensive Security Engineer | B.Sc. Software Engineering"
     supportingAreas: "Web/API Security · Network Assessment · Linux & Systems"
