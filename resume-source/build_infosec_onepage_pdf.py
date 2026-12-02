@@ -125,9 +125,9 @@ CONTENT = {
                     "\u2022 Investigated public web and mobile bug bounty targets (including Verisign, DigitalOcean, "
                     "Pinterest, and Dell), uncovering flaws in authentication/session management and OAuth flows "
                     "(CSRF and token reuse), authorization (IDOR and broken access control), and input-handling/"
-                    "injection issues (XSS, SSI). Reported 20+ validated issues ranging from P4 to P1, including an "
-                    "OAuth CSRF leading to account takeover (ATO) on Verisign, with reproducible PoCs and remediation "
-                    "guidance.",
+                    "injection issues (XSS, SSI).",
+                    "\u2022 Reported 20+ validated issues ranging from P4 to P1, including an OAuth CSRF leading to "
+                    "account takeover (ATO) on Verisign, with reproducible PoCs and remediation guidance.",
                 ],
             ),
         ],
@@ -248,9 +248,9 @@ CONTENT = {
                     "\u2022 Исследовал публичные веб- и мобильные цели в программах bug bounty (включая Verisign, "
                     "DigitalOcean, Pinterest и Dell), выявляя уязвимости в аутентификации/управлении сессиями и "
                     "процессах OAuth (CSRF и повторное использование токенов), авторизации (IDOR и нарушения контроля "
-                    "доступа) и обработке ввода/инъекциях (XSS, SSI). Сдал 20+ подтверждённых отчётов уровней от P4 "
-                    "до P1, включая OAuth CSRF с захватом аккаунта (ATO) в Verisign, с воспроизводимыми PoC и "
-                    "рекомендациями по исправлению.",
+                    "доступа) и обработке ввода/инъекциях (XSS, SSI).",
+                    "\u2022 Сдал 20+ подтверждённых отчётов уровней от P4 до P1, включая OAuth CSRF с захватом "
+                    "аккаунта (ATO) в Verisign, с воспроизводимыми PoC и рекомендациями по исправлению.",
                 ],
             ),
         ],

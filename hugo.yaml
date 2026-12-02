@@ -53,33 +53,31 @@ languages:
       experience:
         enable: true
         items:
-          - company: "National Research Tomsk State University"
+          - company: "Национальный исследовательский Томский государственный университет"
             companyUrl: "https://www.tsu.ru"
             jobs:
-              - name: "Стажёр — инженер-программист"
-                date: "Фев 2025 – Июнь 2026"
+              - name: "Стажёр, инженер-программист"
+                date: "фев. 2025 – июнь 2026"
                 content: |
                   - Разработал и выпустил два MVP по полному жизненному циклу ПО (SDLC) для университетских исследовательских проектов — систему управления тикетами и редактор для совместной работы с документами с параллельным редактированием, синхронизацией в реальном времени и разграничением доступа.
                   - Подготовил техническую документацию и 12 UML-диаграмм (классов, последовательностей, компонентов и активностей) для описания архитектуры, потоков взаимодействия и границ систем перед передачей.
           - company: "Bastion Security"
             companyUrl: "https://bastion-tech.ru/"
             jobs:
-              - name: "Стажёр по инженерии безопасности"
-                date: "10 июля – 10 сентября 2024"
+              - name: "Стажёр по тестированию на проникновение и безопасности приложений"
+                date: "июль – сентябрь 2024 (2 месяца)"
                 content: |
-                  Завершил стажировку по треку Penetration Testing & Application Security: лекции компании, CTF-задачи, лабораторные работы по эксплуатации уязвимостей.
+                  - Тестировал веб-приложения и сетевую инфраструктуру с помощью Burp Suite и инструментов сетевой разведки для выявления уязвимостей и ошибок логики, оформляя воспроизводимые PoC и рекомендации по устранению.
+                  - Проанализировал техники атак на кэширование веб-приложений, задокументировав условия эксплуатации, влияние на безопасность и меры защиты.
+                  - Отрабатывал лабораторные сценарии эксплуатации уязвимостей и повышения привилегий в Linux и Windows, заняв место в топ-5 из 100 во внутреннем CTF Bastion по пентесту и повышению привилегий.
 
-                  - Провёл исследовательский проект по анализу техник атак на кэширование веб-приложений.
-                  - Занял Топ-5 из 100 во внутренних задачах по тестированию на проникновение и повышению привилегий.
-
-                  [**Смотреть подтверждение →**](/Documents/CRF_internship_company_bastion.pdf)
-          - company: "Bug Bounty · Публичные программы"
-            companyUrl: "https://bugcrowd.com/h/mahmoud_adel"
-            jobs:
-              - name: "Независимый исследователь безопасности"
+                credentialUrl: "/Documents/CRF_internship_company_bastion.pdf"
+          - jobs:
+              - name: "Независимый исследователь безопасности (Bug Bounty)"
                 date: "2018 – 2021"
                 content: |
-                  Исследовал публичные веб- и мобильные цели в программах bug bounty (включая Verisign, DigitalOcean, Pinterest и Dell), выявляя уязвимости в аутентификации/управлении сессиями и процессах OAuth (CSRF и повторное использование токенов), авторизации (IDOR и нарушения контроля доступа) и обработке ввода/инъекциях (XSS, SSI). Сдал 20+ подтверждённых отчётов уровней от P4 до P1, включая OAuth CSRF с захватом аккаунта (ATO) в Verisign, с воспроизводимыми PoC и рекомендациями по исправлению.
+                  - Исследовал публичные веб- и мобильные цели в программах bug bounty (включая Verisign, DigitalOcean, Pinterest и Dell), выявляя уязвимости в аутентификации/управлении сессиями и процессах OAuth (CSRF и повторное использование токенов), авторизации (IDOR и нарушения контроля доступа) и обработке ввода/инъекциях (XSS, SSI).
+                  - Сдал 20+ подтверждённых отчётов уровней от P4 до P1, включая OAuth CSRF с захватом аккаунта (ATO) в Verisign, с воспроизводимыми PoC и рекомендациями по исправлению.
 
 outputs:
   home:
@@ -120,20 +118,20 @@ Menus:
       title: Security findings and recognition
       url: "#disclosures"
       weight: 1
-    - identifier: credentials
-      name: Credentials
-      title: Credentials and proficiencies
-      url: "#credentials"
-      weight: 2
-    - identifier: research
-      name: Research
-      title: Featured research
-      url: "#writing"
-      weight: 3
     - identifier: experience
       name: Experience
       title: Professional experience
       url: "#experience"
+      weight: 2
+    - identifier: credentials
+      name: Credentials
+      title: Credentials and proficiencies
+      url: "#credentials"
+      weight: 3
+    - identifier: research
+      name: Research
+      title: Featured research
+      url: "#writing"
       weight: 4
     - identifier: skills
       name: Skills
@@ -365,8 +363,8 @@ params:
       - company: "National Research Tomsk State University"
         companyUrl: "https://www.tsu.ru"
         jobs:
-          - name: "Software Engineer, Intern"
-            date: "Feb 2025 - June 2026"
+          - name: "Software Engineer Intern"
+            date: "Feb 2025 - Jun 2026"
             content: |
               - Shipped two MVPs end-to-end across the SDLC for university research projects—a ticket management system and a collaborative document editor with parallel editing, real-time sync, and access control.
               - Created technical documentation and 12 UML diagrams (class, sequence, component, and activity) to map architecture, interaction flows, and system boundaries for handover.
@@ -374,23 +372,21 @@ params:
       - company: "Bastion Security"
         companyUrl: "https://bastion-tech.ru/"
         jobs:
-          - name: "Security Engineering Intern"
-            date: "July 10 – September 10, 2024"
+          - name: "Penetration Testing & Application Security Intern"
+            date: "Jul 2024 - Sep 2024 (2 mos)"
             content: |
-              Completed Penetration Testing & Application Security internship track: company-led lectures, CTF challenges, vulnerability-exploitation lab work.
+              - Assessed web applications and network infrastructure using Burp Suite and network enumeration tooling to identify vulnerabilities and logic flaws, delivering reproducible PoCs and remediation guidance.
+              - Researched web application cache-attack techniques, documenting exploitable caching conditions, security impact, and defensive mitigations.
+              - Executed Linux and Windows privilege-escalation and exploitation labs, placing Top 5/100 in Bastion’s internal pentesting and privilege-escalation CTF.
 
-              - Conducted a research project analyzing web application cache-attack techniques.
-              - Ranked Top 5 of 100 in internal penetration-testing and privilege-escalation challenges.
+            credentialUrl: "/Documents/CRF_internship_company_bastion.pdf"
 
-              [**View Credential →**](/Documents/CRF_internship_company_bastion.pdf)
-
-      - company: "Bug Bounty · Public Programs"
-        companyUrl: "https://bugcrowd.com/h/mahmoud_adel"
-        jobs:
-          - name: "Independent Security Researcher"
-            date: "2018 – 2021"
+      - jobs:
+          - name: "Independent Security Researcher (Bug Bounty)"
+            date: "2018 - 2021"
             content: |
-              Investigated public web and mobile bug bounty targets (including Verisign, DigitalOcean, Pinterest, and Dell), uncovering flaws in authentication/session management and OAuth flows (CSRF and token reuse), authorization (IDOR and broken access control), and input-handling/injection issues (XSS, SSI). Reported 20+ validated issues ranging from P4 to P1, including an OAuth CSRF leading to account takeover (ATO) on Verisign, with reproducible PoCs and remediation guidance.
+              - Investigated public web and mobile bug bounty targets (including Verisign, DigitalOcean, Pinterest, and Dell), uncovering flaws in authentication/session management and OAuth flows (CSRF and token reuse), authorization (IDOR and broken access control), and input-handling/injection issues (XSS, SSI).
+              - Reported 20+ validated issues ranging from P4 to P1, including an OAuth CSRF leading to account takeover (ATO) on Verisign, with reproducible PoCs and remediation guidance.
 
   # Education
   education:

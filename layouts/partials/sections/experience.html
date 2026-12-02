@@ -11,7 +11,7 @@
                     <span class="timeline-date">{{ $job.date }}</span>
                     {{ if $element.companyUrl }}
                      <a href="{{ $element.companyUrl }}" target="_blank" rel="noopener noreferrer" class="timeline-company">{{ $element.company }}</a>
-                    {{ else }}
+                    {{ else if $element.company }}
                     <span class="timeline-company">{{ $element.company }}</span>
                     {{ end }}
                 </div>
