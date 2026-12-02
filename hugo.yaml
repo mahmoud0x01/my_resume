@@ -31,11 +31,7 @@ languages:
       about:
         title: "Обо мне"
         content: |-
-          Движимый глубоким интересом к низкоуровневым механизмам, я воспринимаю кибербезопасность не просто как код, а как ремесло. Инженер-программист по образованию, исследователь наступательной безопасности по практике — специализируюсь на стыке качества прикладного кода и тестирования на проникновение веб/API, моделирования угроз и безопасной архитектуры.
-
-          Мой бэкграунд в программной инженерии Томского государственного университета формирует системный подход к архитектуре, документированию и автоматизированному инструментарию. На наступательной стороне провожу авторизованные оценки безопасности и выявляю критические уязвимости — с именными раскрытиями для Verisign, DigitalOcean, Pinterest и Dell, 20+ отметками на Bugcrowd, результатом Топ-5 во внутреннем CTF Bastion и опубликованными исследованиями.
-
-          Тестирую строго в рамках авторизованного scope, придерживаюсь ответственного раскрытия и выстраиваю оценки в соответствии с фреймворками OWASP ASVS, NIST CSF, ISO 27001 и руководством GDPR для построения фундаментально устойчивых систем.
+          Выпускник направления «Программная инженерия» и практик наступательной безопасности. Специализируюсь на эксплуатации уязвимостей веб-приложений и API, поиске ошибок в логике приложений и повышении привилегий. Получил 20+ упоминаний в Bugcrowd Hall of Fame (в том числе от Verisign, DigitalOcean, Pinterest и Dell), вошёл в топ-0,55% на Hack The Box и в топ-5 из 100 участников внутреннего CTF Bastion Security по пентесту и повышению привилегий.
         toolkitTiers:
           - tier: "CORE"
             description: "Практика в лабах и авторизованных оценках — регулярное применение, включая отчётность"
@@ -274,11 +270,7 @@ params:
     title: "About Me"
     image: "/images/me-avatar.png"
     content: |-
-      Penetration Tester and hunting towards Red teaming Career as this is what I love to do . A Software Engineering graduate. It's enjoyable for me to get inside of an application, understand its logic and how the system interacts with this logic, so I can identify real, exploitable application vulnerabilities.
-
-      Over the past few years, I've secured 20+ Bugcrowd Hall of Fame spots (including Verisign, DigitalOcean, Pinterest, and Dell) and hit top 0. 55% on Hack The Box. I also made top 5 of 100 on Bastion's internal pentesting and privesc CTF during my Internship at Bastion LLC , Moscow.
-
-      My approach to reporting: clearly documented, fully-working, useful-for-dev PoC.
+      Software Engineering graduate and offensive security practitioner specializing in web and API exploitation, application logic flaws, and privilege escalation. Recognized with 20+ Bugcrowd Hall of Fame acknowledgments (including Verisign, DigitalOcean, Pinterest and Dell), ranked in the Top 0.55% on Hack The Box, and placed Top 5/100 in Bastion Security’s internal pentesting and privilege-escalation CTF.
     proofPoints:
       - value: "20+"
         label: "Bug Bounty HoF Acknowledgments"
