@@ -75,7 +75,7 @@ languages:
 
                 credentialUrl: "/Documents/CRF_internship_company_bastion.pdf"
           - jobs:
-              - name: "Независимый исследователь безопасности (Bug Bounty)"
+              - name: "Независимый исследователь безопасности (багхантинг)"
                 date: "2018 – 2021"
                 duration: "(около 3 лет)"
                 content: |
