@@ -224,6 +224,7 @@ function transform(html, archive, assetVersion) {
   const home = Boolean($('#hero').length);
   const article = Boolean($('#single').length);
   const code = Boolean($('.term-block').length);
+  const trace = article && $('.ctf-fx').length > 0;
   const scripts = $('script').filter((_, el) => /\/terminal\.js/.test($(el).attr('src') || '')).toArray();
   $('body').attr('class', home ? 'portfolio-home' : article ? 'portfolio-article' : 'portfolio-index');
   $('script').not('[type="application/ld+json"]').remove();
@@ -245,6 +246,10 @@ function transform(html, archive, assetVersion) {
   });
   $('head').append(`${theme}<link rel="stylesheet" href="${base}prototype-assets/main.css?v=${assetVersion}">`);
   $('body').append(`<script type="module" src="${base}prototype-assets/main.js?v=${assetVersion}"></script>`);
+  if (trace) {
+    $('head').append(`<link rel="stylesheet" href="${base}css/ctf-fx.css?v=${assetVersion}">`);
+    $('body').append(`<script defer src="${base}js/ctf-fx.js?v=${assetVersion}"></script>`);
+  }
   if (article && code) {
     for (const script of scripts) {
       const src = escaped(localURL($(script).attr('src')));
@@ -264,14 +269,17 @@ const archive = await readArchive();
 await rm(stage, { recursive: true, force: true });
 await cp(source, stage, { recursive: true, filter: (path) => {
   const rel = relative(source, path);
+  if (rel === 'css' || rel === 'css/ctf-fx.css') return true;
   if (/^(?:bootstrap-5|fontawesome-6|css)(?:\/|$)/.test(rel)) return false;
-  return !/^js\/(?!terminal\.js$)/.test(rel);
+  return !/^js\/(?!terminal\.js$|ctf-fx\.js$)/.test(rel);
 } });
 const assets = join(stage, 'prototype-assets');
 await build({ absWorkingDir: root, entryPoints: ['motion/main.jsx'], bundle: true, minify: true, format: 'esm', target: ['es2022', 'safari16.4'], jsx: 'automatic', outfile: join(assets, 'main.js'), loader: { '.woff2': 'file', '.woff': 'file' }, assetNames: 'fonts/[name]-[hash]', legalComments: 'external' });
 const assetVersion = createHash('sha256')
   .update(await readFile(join(assets, 'main.js')))
   .update(await readFile(join(assets, 'main.css')))
+  .update(await readFile(join(stage, 'css/ctf-fx.css')))
+  .update(await readFile(join(stage, 'js/ctf-fx.js')))
   .digest('hex').slice(0, 12);
 for (const file of await readdir(stage, { recursive: true })) {
   if (!file.endsWith('.html') || file.startsWith('viewer/')) continue;

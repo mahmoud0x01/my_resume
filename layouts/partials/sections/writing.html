@@ -11,7 +11,7 @@
 {{ $writingPages = $writingPages.ByDate.Reverse }}
 {{ $dateFormat := .Site.Params.datesFormat.articleList | default "Jan 2, 2006" }}
 {{ $featured1 := .Site.GetPage "/blogs/verisign-csrf-account-takeover-domainscope" }}
-{{ $featured2 := .Site.GetPage "/blogs/apparmor-rce-mitigation" }}
+{{ $featured2 := .Site.GetPage "/blogs/ai-agent-pentesting-ctf-techniques" }}
 {{ $featured3 := .Site.GetPage "/blogs/elk-siem-soc-home-lab-detection-engineering" }}
 {{ if or (or $featured1 $featured2) $featured3 }}
         <div class="writing-featured-grid">
@@ -30,14 +30,11 @@
             {{ end }}
             {{ with $featured2 }}
             <article class="writing-card writing-card--featured writing-card--with-cover">
-                <span class="writing-card-media"><img src="{{ "images/research-covers/apparmor-containment.webp" | relURL }}" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
-                <span class="writing-featured-badge">{{ i18n "writingFeaturedBadge2" | default "Featured · Blue-team defense" }}</span>
+                <span class="writing-card-media"><img src="{{ "images/research-covers/ai-agent-security.webp" | relURL }}" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+                <span class="writing-featured-badge">{{ i18n "writingFeaturedBadge2" | default "Featured · AI agent security · CTF" }}</span>
                 <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format $dateFormat }}</time>
                 <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
                 <p>{{ .Description }}</p>
-                <div class="writing-sequence" aria-label="Attack defense sequence">
-                    <span>RCE PATH</span><span aria-hidden="true">↓</span><span>RUNTIME CONTAINMENT</span><span aria-hidden="true">↓</span><span>APPARMOR</span><span aria-hidden="true">↓</span><span>ROOT-CAUSE REMEDIATION</span>
-                </div>
                 <a class="writing-read-link" href="{{ .RelPermalink }}">{{ i18n "writingReadResearch" | default "Read research" }} <span aria-hidden="true">↗</span></a>
             </article>
             {{ end }}

@@ -27,6 +27,10 @@
 <link rel="stylesheet" href="{{ $staticPath }}/css/terminal.css?v={{ now.Unix }}" media="all">
 <link rel="stylesheet" href="{{ $staticPath }}/css/code.css?v={{ now.Unix }}" media="all">
 <link rel="stylesheet" href="{{ $staticPath }}/css/blog.css?v={{ now.Unix }}" media="all">
+{{ if .HasShortcode "agent-sim" }}
+<link rel="stylesheet" href="{{ "css/ctf-fx.css" | relURL }}">
+<script defer src="{{ "js/ctf-fx.js" | relURL }}"></script>
+{{ end }}
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

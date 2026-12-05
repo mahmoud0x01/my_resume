@@ -1,0 +1,20 @@
+{{- $trace := .Inner | transform.Unmarshal -}}
+{{- $id := printf "ctf-trace-%d" .Ordinal -}}
+<figure class="ctf-fx{{ if eq $trace.mode "terminal" }} ctf-terminal{{ end }}" aria-labelledby="{{ $id }}-title">
+  <figcaption class="ctf-header">
+    <strong id="{{ $id }}-title">{{ $trace.title }}</strong>
+    <span>{{ i18n "ctfTraceIllustrative" }}</span>
+  </figcaption>
+  <div class="ctf-controls" hidden>
+    <button type="button" aria-controls="{{ $id }}" data-stop="{{ i18n "ctfTraceStop" }}" data-replay="{{ i18n "ctfTraceReplay" }}">{{ i18n "ctfTracePlay" }}</button>
+    <progress max="{{ len $trace.steps }}" value="0" aria-label="{{ i18n "ctfTraceProgress" }}"></progress>
+  </div>
+  <ol class="ctf-steps" id="{{ $id }}" role="list">
+    {{ range $trace.steps }}
+      <li class="ctf-step ctf-step--{{ .kind }}">
+        <strong>{{ .label }}</strong>
+        <span>{{ .text }}</span>
+      </li>
+    {{ end }}
+  </ol>
+</figure>
