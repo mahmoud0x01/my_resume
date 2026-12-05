@@ -1,20 +1,88 @@
-{{- $trace := .Inner | transform.Unmarshal -}}
+{{- $demo := .Inner | transform.Unmarshal -}}
 {{- $id := printf "ctf-trace-%d" .Ordinal -}}
-<figure class="ctf-fx{{ if eq $trace.mode "terminal" }} ctf-terminal{{ end }}" aria-labelledby="{{ $id }}-title">
-  <figcaption class="ctf-header">
-    <strong id="{{ $id }}-title">{{ $trace.title }}</strong>
-    <span>{{ i18n "ctfTraceIllustrative" }}</span>
-  </figcaption>
-  <div class="ctf-controls" hidden>
-    <button type="button" aria-controls="{{ $id }}" data-stop="{{ i18n "ctfTraceStop" }}" data-replay="{{ i18n "ctfTraceReplay" }}">{{ i18n "ctfTracePlay" }}</button>
-    <progress max="{{ len $trace.steps }}" value="0" aria-label="{{ i18n "ctfTraceProgress" }}"></progress>
-  </div>
-  <ol class="ctf-steps" id="{{ $id }}" role="list">
-    {{ range $trace.steps }}
-      <li class="ctf-step ctf-step--{{ .kind }}">
-        <strong>{{ .label }}</strong>
-        <span>{{ .text }}</span>
-      </li>
+{{- $modes := dict "chat" "ctfTraceChat" "ledger" "ctfTraceLedger" "terminal" "ctfTraceTerminal" -}}
+{{- if not (index $modes $demo.mode) -}}
+  {{- errorf "Invalid agent-sim mode %q at %s" $demo.mode .Position -}}
+{{- end -}}
+<figure class="ctf-fx ctf-{{ $demo.mode }}" aria-labelledby="{{ $id }}-title" aria-describedby="{{ $id }}-caption">
+  <header class="ctf-header">
+    <strong id="{{ $id }}-title">{{ $demo.title }}</strong>
+    <span>{{ i18n (index $modes $demo.mode) }}</span>
+  </header>
+
+  <div class="ctf-stage" id="{{ $id }}">
+    {{ if eq $demo.mode "chat" }}
+      <ol class="ctf-messages" role="list">
+        {{ range $index, $message := $demo.messages }}
+          <li class="ctf-message ctf-message--{{ .role }}" data-start="{{ mul $index 900 }}">
+            <div class="ctf-message-meta">
+              <strong>{{ .speaker }}</strong>
+              {{ with .tag }}<span>{{ . }}</span>{{ end }}
+            </div>
+            <p>{{ .text }}</p>
+          </li>
+        {{ end }}
+      </ol>
+      <section class="ctf-inspector" aria-label="{{ $demo.boundary }}">
+        <div class="ctf-panel-title">{{ $demo.boundary }}</div>
+        <dl>
+          <div class="ctf-finding" data-start="1770">
+            <dt>{{ $demo.toolLabel }}</dt>
+            <dd>{{ $demo.toolText }}</dd>
+          </div>
+          <div class="ctf-finding ctf-finding--impact" data-start="2750">
+            <dt>{{ $demo.evidenceLabel }}</dt>
+            <dd>{{ $demo.evidence }}</dd>
+            <dd class="ctf-withheld">{{ $demo.withheld }}</dd>
+          </div>
+        </dl>
+      </section>
+
+    {{ else if eq $demo.mode "ledger" }}
+      {{ $last := index $demo.entries (sub (len $demo.entries) 1) }}
+      <div class="ctf-wallet" aria-hidden="true">
+        <span>{{ $demo.balanceLabel }}</span>
+        <div class="ctf-wallet-amount"><strong>{{ $last.balance }}</strong> {{ $demo.units }}</div>
+        <div class="ctf-wallet-track"><span></span></div>
+      </div>
+      <ol class="ctf-entries" role="list">
+        {{ range $index, $entry := $demo.entries }}
+          <li data-start="{{ mul $index 1080 }}" data-balance="{{ .balance }}">
+            <span class="ctf-ledger-marker" aria-hidden="true"></span>
+            <div class="ctf-entry-copy">
+              <strong>{{ .label }}</strong>
+              <p>{{ .text }}</p>
+            </div>
+            <data value="{{ .balance }}">{{ .balance }} <span>{{ $demo.units }}</span></data>
+          </li>
+        {{ end }}
+      </ol>
+
+    {{ else if eq $demo.mode "terminal" }}
+      <aside class="ctf-status" aria-label="{{ $demo.statusLabel }}">
+        <span>{{ $demo.statusLabel }}</span>
+        <strong data-start="545">{{ $demo.status }}</strong>
+      </aside>
+      <section class="ctf-console" aria-label="{{ $demo.consoleLabel }}">
+        <div class="ctf-panel-title">{{ $demo.consoleLabel }}</div>
+        <ol role="list">
+          {{ range $index, $line := $demo.lines }}
+            <li class="ctf-line{{ with .kind }} ctf-line--{{ . }}{{ end }}" data-start="{{ mul $index 735 }}">
+              <span class="ctf-line-source">{{ .source }}</span>
+              <span class="ctf-line-message">{{ .message }}</span>
+            </li>
+          {{ end }}
+        </ol>
+      </section>
     {{ end }}
-  </ol>
+  </div>
+
+  <div class="ctf-controls" hidden>
+    <button type="button" aria-controls="{{ $id }}" data-stop="{{ i18n "ctfTraceStop" }}" data-replay="{{ i18n "ctfTraceReplay" }}">
+      <span class="ctf-control-icon" aria-hidden="true"></span>
+      <span class="ctf-control-label">{{ i18n "ctfTracePlay" }}</span>
+    </button>
+    <progress max="100" value="0" aria-label="{{ i18n "ctfTraceProgress" }}"></progress>
+  </div>
+  <figcaption class="ctf-caption" id="{{ $id }}-caption">{{ $demo.caption }}</figcaption>
 </figure>
