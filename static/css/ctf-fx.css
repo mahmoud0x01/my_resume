@@ -376,3 +376,25 @@ body.dark .ctf-fx {
 @media (max-width: 450px) {
   .ctf-excerpt > div { grid-template-columns: minmax(0, 1fr); }
 }
+
+.ctf-outcome {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem .8rem;
+  padding: .6rem .75rem;
+  border: 1px solid var(--ctf-line);
+  border-radius: 8px;
+  background: var(--ctf-accent-bg);
+  color: var(--ctf-accent);
+  font-size: .83rem;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ctf-fx.is-playing .ctf-outcome.is-visible {
+    animation: ctf-inspect-in 360ms var(--ctf-ease) both;
+  }
+}

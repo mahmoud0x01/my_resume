@@ -14,7 +14,7 @@
     {{ if eq $demo.mode "chat" }}
       <ol class="ctf-messages" role="list">
         {{ range $index, $message := $demo.messages }}
-          <li class="ctf-message ctf-message--{{ .role }}" data-start="{{ mul $index 900 }}">
+          <li class="ctf-message ctf-message--{{ .role }}" data-start="{{ mul $index 595 }}">
             <div class="ctf-message-meta">
               <strong>{{ .speaker }}</strong>
               {{ with .tag }}<span>{{ . }}</span>{{ end }}
@@ -26,11 +26,11 @@
       <section class="ctf-inspector" aria-label="{{ $demo.boundary }}">
         <div class="ctf-panel-title">{{ $demo.boundary }}</div>
         <dl>
-          <div class="ctf-finding" data-start="1770">
+          <div class="ctf-finding" data-start="2470">
             <dt>{{ $demo.toolLabel }}</dt>
             <dd>{{ $demo.toolText }}</dd>
           </div>
-          <div class="ctf-finding ctf-finding--impact" data-start="2750">
+          <div class="ctf-finding ctf-finding--impact" data-start="3360">
             <dt>{{ $demo.evidenceLabel }}</dt>
             <dd>{{ $demo.evidence }}</dd>
             <dd class="ctf-withheld">{{ $demo.withheld }}</dd>
@@ -75,6 +75,10 @@
         </ol>
       </section>
     {{ end }}
+    <div class="ctf-outcome" data-start="{{ cond (eq $demo.mode "terminal") 3150 4220 }}">
+      <strong>{{ i18n "ctfTraceOutcome" }}</strong>
+      <span>{{ i18n "ctfTraceRedactedFlag" }}</span>
+    </div>
   </div>
 
   <div class="ctf-controls" hidden>
