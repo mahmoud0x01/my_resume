@@ -1,9 +1,11 @@
 {{- $demo := .Inner | transform.Unmarshal -}}
 {{- $id := printf "ctf-trace-%d" .Ordinal -}}
-{{- $modes := dict "chat" "ctfTraceChat" "ledger" "ctfTraceLedger" "terminal" "ctfTraceTerminal" -}}
+{{- $modes := dict "chat" "ctfTraceChat" "ledger" "ctfTraceLedger" "terminal" "ctfTraceTerminal" "chain" "ctfTraceChain" -}}
 {{- if not (index $modes $demo.mode) -}}
   {{- errorf "Invalid agent-sim mode %q at %s" $demo.mode .Position -}}
 {{- end -}}
+{{- $stepCount := len (default (slice) $demo.steps) -}}
+{{- $outcomeStart := cond (eq $demo.mode "terminal") 3150 (cond (eq $demo.mode "chain") (add (mul $stepCount 1150) 350) 4220) -}}
 <figure class="ctf-fx ctf-{{ $demo.mode }}" aria-labelledby="{{ $id }}-title" aria-describedby="{{ $id }}-caption">
   <header class="ctf-header">
     <strong id="{{ $id }}-title">{{ $demo.title }}</strong>
@@ -58,6 +60,31 @@
         {{ end }}
       </ol>
 
+    {{ else if eq $demo.mode "chain" }}
+      <ol class="ctf-chain" role="list">
+        {{ range $index, $step := $demo.steps }}
+          <li class="ctf-step{{ with .kind }} ctf-step--{{ . }}{{ end }}" data-start="{{ mul $index 1150 }}">
+            <div class="ctf-step-head">
+              <span class="ctf-step-index" aria-hidden="true">{{ add $index 1 }}</span>
+              <strong>{{ .label }}</strong>
+              {{ with .tag }}<span class="ctf-step-tag">{{ . }}</span>{{ end }}
+            </div>
+            {{ with .prompt }}
+              <p class="ctf-step-prompt"><span>{{ $demo.promptLabel }}</span><code>{{ . }}</code></p>
+            {{ end }}
+            {{ with .payload }}
+              <pre class="ctf-step-payload"><code>{{ . }}</code></pre>
+            {{ end }}
+            {{ with .reply }}
+              <p class="ctf-step-reply"><span>{{ $demo.replyLabel }}</span><code>{{ . }}</code></p>
+            {{ end }}
+            {{ with .note }}
+              <p class="ctf-step-note">{{ . }}</p>
+            {{ end }}
+          </li>
+        {{ end }}
+      </ol>
+
     {{ else if eq $demo.mode "terminal" }}
       <aside class="ctf-status" aria-label="{{ $demo.statusLabel }}">
         <span>{{ $demo.statusLabel }}</span>
@@ -75,7 +102,7 @@
         </ol>
       </section>
     {{ end }}
-    <div class="ctf-outcome" data-start="{{ cond (eq $demo.mode "terminal") 3150 4220 }}">
+    <div class="ctf-outcome" data-start="{{ $outcomeStart }}">
       <strong>{{ i18n "ctfTraceOutcome" }}</strong>
       <span>{{ i18n "ctfTraceRedactedFlag" }}</span>
     </div>

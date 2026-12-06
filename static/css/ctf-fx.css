@@ -1,35 +1,41 @@
 .ctf-fx {
-  --ctf-paper: #f7faf9;
-  --ctf-surface: #fff;
-  --ctf-ink: #1b302c;
-  --ctf-muted: #48635e;
-  --ctf-line: #c8d8d3;
-  --ctf-accent: #186353;
-  --ctf-accent-bg: #e6f4ee;
-  --ctf-alert: #874112;
-  --ctf-alert-bg: #fff2df;
+  /* Derived from the live site's own tokens so the figure tracks both themes
+     without a hand-maintained dark block. Fallbacks only matter where the site
+     tokens are absent (legacy `hugo server`); see the .ctf-step-payload note
+     below for the one place dev still differs from production. */
+  --ctf-paper: var(--paper-solid, #fffefa);
+  --ctf-surface: var(--panel, #fff);
+  --ctf-ink: var(--text, #15231e);
+  --ctf-muted: var(--muted, #485a50);
+  --ctf-line: var(--line, #cbd5cb);
+  --ctf-accent: var(--accent, #1a5a43);
+  --ctf-accent-bg: var(--accent-soft, #e3ede0);
+  --ctf-alert: var(--warning, #763723);
+  --ctf-alert-bg: var(--warning-soft, #f3e1d6);
   --ctf-mono: var(--mono, ui-monospace, monospace);
-  --ctf-ease: cubic-bezier(.16, 1, .3, 1);
+  --ctf-ease: var(--ease, cubic-bezier(.2, .75, .24, 1));
   margin: 1.6rem 0 1.85rem;
   overflow: hidden;
   border: 1px solid var(--ctf-line);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--ctf-paper);
   color: var(--ctf-ink);
   overflow-wrap: anywhere;
 }
 
-:root[data-theme="dark"] .ctf-fx,
+/* Legacy `hugo server` dev has no site tokens and toggles a .dark body class.
+   The live site sets :root[data-theme="dark"] and never carries .dark, so this
+   block cannot affect production. */
 body.dark .ctf-fx {
-  --ctf-paper: #16231f;
-  --ctf-surface: #1c2d27;
-  --ctf-ink: #e6f4ee;
-  --ctf-muted: #a9c5bb;
-  --ctf-line: #3c544b;
-  --ctf-accent: #97e4c5;
-  --ctf-accent-bg: #223f34;
-  --ctf-alert: #ffd298;
-  --ctf-alert-bg: #413127;
+  --ctf-paper: #17221d;
+  --ctf-surface: #1a2821;
+  --ctf-ink: #eef7ee;
+  --ctf-muted: #b5c8bb;
+  --ctf-line: #3c5145;
+  --ctf-accent: #a7e1b8;
+  --ctf-accent-bg: #273d31;
+  --ctf-alert: #ffd0ba;
+  --ctf-alert-bg: #442d26;
 }
 
 .ctf-header {
@@ -250,6 +256,130 @@ body.dark .ctf-fx {
 .ctf-entries li:last-child .ctf-ledger-marker { border-color: var(--ctf-alert); background: var(--ctf-alert-bg); }
 .ctf-entries li:last-child[aria-current] .ctf-ledger-marker { background: var(--ctf-alert); }
 
+.ctf-chain .ctf-stage { grid-template-columns: minmax(0, 1fr); }
+
+.ctf-fx .ctf-chain {
+  display: grid;
+  gap: .35rem;
+  min-width: 0;
+  margin-inline-start: .65rem;
+  padding-inline-start: 1.05rem;
+  border-inline-start: 1px solid var(--ctf-line);
+}
+
+.ctf-fx .ctf-step {
+  position: relative;
+  display: grid;
+  gap: .3rem;
+  min-width: 0;
+  padding: .55rem .1rem .6rem 0;
+  font-size: .84rem;
+  line-height: 1.5;
+}
+
+.ctf-step-index {
+  position: absolute;
+  inset-block-start: .55rem;
+  inset-inline-start: -1.75rem;
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 1px solid var(--ctf-line);
+  border-radius: 50%;
+  background: var(--ctf-accent-bg);
+  color: var(--ctf-accent);
+  font: 700 .77rem/1 var(--ctf-mono);
+}
+
+.ctf-step-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .15rem .55rem;
+}
+
+.ctf-step-head strong { font-size: .88rem; font-weight: 720; }
+
+.ctf-step-tag {
+  padding: .06rem .38rem;
+  border-radius: 4px;
+  background: var(--ctf-alert-bg);
+  color: var(--ctf-alert);
+  font: 650 .77rem/1.4 var(--ctf-mono);
+}
+
+.ctf-step-prompt,
+.ctf-step-reply {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .1rem .5rem;
+  min-width: 0;
+  font-size: .8rem;
+}
+
+.ctf-step-prompt > span,
+.ctf-step-reply > span {
+  flex: none;
+  color: var(--ctf-muted);
+  font-size: .77rem;
+  font-weight: 650;
+}
+
+/* Specificity must clear the site's `.blog-prose :not(pre) > code` (0,1,2) or
+   these declarations are dead. The chip's own background still comes from that
+   site rule, which is what keeps the prompt/reply inline with the rest of the
+   article's inline code. */
+.ctf-fx .ctf-step-prompt > code,
+.ctf-fx .ctf-step-reply > code {
+  min-width: 0;
+  color: var(--ctf-ink);
+  font: 500 .8rem/1.5 var(--ctf-mono);
+  overflow-wrap: anywhere;
+}
+
+/* In production the surface comes from main.css's `.blog-prose pre` (dark in
+   both themes, higher specificity, so it wins here). That rule does not exist
+   under legacy `hugo server`, so the same values are restated below as a dev
+   fallback: identical in production, so it changes nothing that ships. */
+.ctf-step-payload {
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  background: #202a25;
+  color: #f5f8f2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.ctf-step-note {
+  color: var(--ctf-muted);
+  font-size: .8rem;
+  line-height: 1.5;
+}
+
+.ctf-fx .ctf-step--finding .ctf-step-index {
+  border-color: var(--ctf-alert);
+  background: var(--ctf-alert-bg);
+  color: var(--ctf-alert);
+}
+
+.ctf-fx .ctf-step--finding .ctf-step-head strong { color: var(--ctf-alert); }
+
+.ctf-fx .ctf-step--redacted .ctf-step-index {
+  border-color: var(--ctf-alert);
+  background: var(--ctf-alert);
+  color: var(--ctf-paper);
+}
+
+/* The payload sits on the site's code block, which is dark in both themes, so
+   it needs a fixed light tint. The inline reply chip sits on the themed paper
+   and can follow the theme. */
+.ctf-fx .ctf-step--redacted .ctf-step-payload { color: #ffd0ba; }
+.ctf-fx .ctf-step--redacted .ctf-step-reply code { color: var(--ctf-alert); }
+
 .ctf-terminal .ctf-stage { grid-template-columns: minmax(6.75rem, .45fr) minmax(0, 1.55fr); }
 
 .ctf-status {
@@ -312,6 +442,9 @@ body.dark .ctf-fx {
   .ctf-inspector { padding: .72rem 0 0; border: 0; border-block-start: 1px solid var(--ctf-line); }
   .ctf-terminal .ctf-status { grid-template-columns: 1fr auto; align-items: baseline; }
   .ctf-fx .ctf-line { grid-template-columns: minmax(4.9rem, .55fr) minmax(0, 1fr); }
+  .ctf-fx .ctf-chain { margin-inline-start: .3rem; padding-inline-start: .9rem; }
+  .ctf-fx .ctf-step { padding-block: .45rem; }
+  .ctf-step-index { inset-inline-start: -1.6rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -323,6 +456,10 @@ body.dark .ctf-fx {
   .ctf-ledger.is-playing .ctf-entries li[aria-current] {
     background: var(--ctf-accent-bg);
     transition: background-color 200ms var(--ctf-ease);
+  }
+
+  .ctf-chain.is-playing .ctf-step.is-visible {
+    animation: ctf-step-in 420ms var(--ctf-ease) both;
   }
 
   .ctf-terminal.is-playing .ctf-line.is-visible .ctf-line-message {
@@ -347,6 +484,11 @@ body.dark .ctf-fx {
 @keyframes ctf-terminal-write {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0); }
+}
+
+@keyframes ctf-step-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .blog-prose .ctf-excerpt {
