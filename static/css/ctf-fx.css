@@ -513,10 +513,43 @@ body.dark .ctf-fx {
 .ctf-excerpt > div + div { border-block-start: 1px solid var(--line, #c8d8d3); }
 .ctf-excerpt dt { color: var(--muted, #48635e); font-weight: 650; }
 .ctf-excerpt dd { margin: 0; overflow-wrap: anywhere; }
-.ctf-excerpt dd code { padding: 0; background: transparent; color: inherit; font-size: .84em; }
+.blog-prose .ctf-excerpt dd code { padding: 0; background: transparent; color: inherit; font-size: .84em; }
 
 @media (max-width: 450px) {
   .ctf-excerpt > div { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* No margin here on purpose: .blog-prose > * + * supplies the top gap. */
+.blog-prose .ctf-firstlook {
+  padding: .3rem .85rem;
+  border: 1px solid var(--line, #c8d8d3);
+  border-inline-start: 3px solid var(--accent, #1a5a43);
+  border-radius: 10px;
+  background: var(--panel, #f7faf9);
+  font-size: .89rem;
+  line-height: 1.55;
+}
+.blog-prose .ctf-firstlook > div { display: grid; grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); align-items: baseline; gap: .12rem .85rem; padding: .43rem .15rem; }
+.blog-prose .ctf-firstlook > div:first-child { padding-top: .7rem; }
+.blog-prose .ctf-firstlook > div:last-child { padding-bottom: .7rem; }
+.blog-prose .ctf-firstlook > div + div { border-block-start: 1px solid var(--line, #c8d8d3); }
+.blog-prose .ctf-firstlook dt { color: var(--muted, #48635e); font-weight: 650; }
+.blog-prose .ctf-firstlook dd { margin: 0; overflow-wrap: anywhere; }
+.blog-prose .ctf-firstlook dd code { padding: 0; background: transparent; color: inherit; font-size: .84em; }
+
+@media (max-width: 450px) {
+  .blog-prose .ctf-firstlook > div { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* margin-top override tightens the gap after <h2> (site default is 1.18em). */
+.blog-prose .ctf-difficulty {
+  margin: .3em 0 0;
+  color: var(--muted, #48635e);
+  font-size: .82rem;
+}
+.ctf-difficulty-dots {
+  color: var(--accent, #1a5a43);
+  letter-spacing: .14em;
 }
 
 .ctf-outcome {
