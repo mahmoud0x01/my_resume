@@ -50,7 +50,7 @@ languages:
         items:
           - company: "Alice (ранее ActiveFence)"
             jobs:
-              - name: "Специалист по Red Team в области безопасности ИИ"
+              - name: "AI Security Red Teaming Specialist / Пентестер AI-систем и LLM"
                 date: "дек. 2026 - н. в."
                 duration: "Полная занятость · Удалённо"
                 content: |
