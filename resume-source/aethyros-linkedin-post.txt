@@ -1,0 +1,19 @@
+I’ve released Aethyros, an open-source desktop AI agent that adds cognitive abilities to your model. available for MacOS , Linux. Windows is coming soon!
+
+I built it to answer a question I kept running into while using coding agents. When a model "x" gets stuck trying the same fix, can a second model "y" figure out what it’s missing and step in at the right moment?? what if there is model "y" in the background has cognitive reasoning learning always across all my projects and digested each session i have run to. then with that knowledge it already has pattern recognition , metacognition. and can edit live model "x" plan's , steps. and only interfere to help model "x" solves the problem faster or better
+
+What is tested and working in the moment ? (and way beyond that but still need more working and testing)
+
+User: Prompt
+Model x : thinking .. working.. using tools..
+Aethyros ran by model y: wakes up auto. investigate the chat as the Model didn't finish yet after x time
+Aethyros : notices Model x skipped installation of a tool.
+Aethyros : Pattern recognition starts : from earlier sessions same tool solved a similar issue! this is evidence xyz with enough score
+Aethyros : intervene and orchestrate Model x in same chat to install that tool because of evidence xyz
+Model : Model install the tool and tries with it. Task is solved!
+Aethyros : reads whole session to make casual reasoning and add to graph of knowledge and patterns.
+
+with this way, could we really make same model x solve tasks faster , or give better results?
+It’s still early. If you try it, I’d like to hear feedbacks! and please give stars on github as support and repost here on linkedin )
+Website : https://aethyros.com/
+Source code on GitHub : https://lnkd.in/d-mS-a-9

@@ -35,6 +35,7 @@
 <link rel="stylesheet" href="{{ $staticPath }}/css/terminal.css?v={{ now.Unix }}" media="all">
 <link rel="stylesheet" href="{{ $staticPath }}/css/code.css?v={{ now.Unix }}" media="all">
 <link rel="stylesheet" href="{{ $staticPath }}/css/recruiter.css?v={{ now.Unix }}" media="all">
+<link rel="stylesheet" href="{{ "css/aethyros.css" | relURL }}" media="all">
 
 <!-- fontawesome -->
 <script defer src="{{ $staticPath }}/fontawesome-6/all-6.4.2.js"></script>
@@ -52,6 +53,7 @@
 {{- partial "sections/hero/index.html" . -}}
 {{- partial "sections/disclosures.html" . -}}
 {{- partial "sections/experience.html" . -}}
+{{- partial "sections/aethyros.html" . -}}
 {{- partial "sections/credentials.html" . -}}
 {{- partial "sections/writing.html" . -}}
 {{- partial "sections/path.html" . -}}

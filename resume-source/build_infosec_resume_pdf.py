@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Builds the 1-page serif InfoSec resume PDFs (EN + RU) matching the existing
-single-page two-column design and typography.
+"""Build the two-page serif InfoSec resume PDFs (EN + RU).
 
 Usage:
-    python3 build_infosec_onepage_pdf.py [output_dir]
+    python3 build_infosec_resume_pdf.py [output_dir]
 """
 import os
 import sys
@@ -52,12 +51,12 @@ CONTENT = {
         "title": "Mahmoud Ouf | Resume",
         "author": "Mahmoud Ouf",
         "col_x": 146.0,
-        "body_size": 10.0,
-        "lead": 11.4,
-        "top_pad": 13.0,
-        "bot_pad": 6.0,
-        "item_gap": 1.2,
-        "block_gap": 5.5,
+        "body_size": 11.0,
+        "lead": 14.0,
+        "top_pad": 16.0,
+        "bot_pad": 10.0,
+        "item_gap": 2.5,
+        "block_gap": 8.0,
         "name": "Mahmoud Ouf",
         "headline": "Penetration Tester & Application Security Engineer",
         "email": "contact@mahmoudouf.com",
@@ -88,6 +87,16 @@ CONTENT = {
         "lang": "Arabic (Native) \u2022 English (C2, Proficient) \u2022 Russian (C1, Advanced)",
         "lbl_exp": ["EXPERIENCE"],
         "exp": [
+            (
+                "Dec 2026 - Present",
+                "Full-time · Remote",
+                "AI Security Red Teaming Specialist",
+                ", Alice (formerly ActiveFence)",
+                [
+                    "• Conduct full-scope threat simulations and penetration tests of AI systems and large language models (LLMs).",
+                    "• Work with cross-functional teams to identify vulnerabilities in AI agents and strengthen security practices.",
+                ],
+            ),
             (
                 "Feb 2025 - Jun 2026",
                 "(1 yr 4 mos)",
@@ -130,6 +139,16 @@ CONTENT = {
                 ],
             ),
         ],
+        "lbl_proj": ["PROJECTS"],
+        "project_title": "Aethyros (Open-Source) — Metacognitive Desktop AI Agent & LLM Orchestrator",
+        "project_bullets": [
+            "• Architected and shipped a cross-platform desktop agent that pairs a primary execution LLM "
+            "with an autonomous background supervisor model to detect reasoning loops, skipped dependencies, "
+            "and execution stalls in real time.",
+            "• Built a cross-project causal knowledge graph and pattern-recognition engine that digests past "
+            "sessions to dynamically intervene and patch active agent plans, improving task completion speed "
+            "and reliability.",
+        ],
         "lbl_edu": ["EDUCATION"],
         "edu_school": "Tomsk State University",
         "edu_deg": "B.Sc. \u2022 Software Engineering \u2022 2022 - 2026",
@@ -171,12 +190,12 @@ CONTENT = {
         "title": "Махмуд Оуф | Резюме",
         "author": "Махмуд Оуф",
         "col_x": 135.0,
-        "body_size": 9.5,
-        "lead": 10.5,
-        "top_pad": 11.5,
-        "bot_pad": 5.5,
-        "item_gap": 1.0,
-        "block_gap": 4.8,
+        "body_size": 11.0,
+        "lead": 14.0,
+        "top_pad": 16.0,
+        "bot_pad": 10.0,
+        "item_gap": 2.5,
+        "block_gap": 8.0,
         "name": "Махмуд Оуф",
         "headline": "Пентестер и инженер по безопасности приложений",
         "email": "contact@mahmoudouf.com",
@@ -207,6 +226,16 @@ CONTENT = {
         "lang": "Арабский (родной) \u2022 Английский (C2) \u2022 Русский (C1)",
         "lbl_exp": ["ОПЫТ РАБОТЫ"],
         "exp": [
+            (
+                "дек. 2026 - н. в.",
+                "Полная занятость\nУдалённо",
+                "Специалист по Red Team в области безопасности ИИ",
+                ", Alice (ранее ActiveFence)",
+                [
+                    "• Провожу комплексные симуляции угроз и тестирование на проникновение для систем ИИ и больших языковых моделей (LLM).",
+                    "• Вместе с другими командами выявляю уязвимости в ИИ-агентах и совершенствую практики безопасности.",
+                ],
+            ),
             (
                 "фев. 2025 – июнь 2026",
                 "(1 год 4 мес.)",
@@ -251,6 +280,15 @@ CONTENT = {
                 ],
             ),
         ],
+        "lbl_proj": ["ПРОЕКТЫ"],
+        "project_title": "Aethyros (Open-Source) — Десктопный AI-агент для оркестрации и метакогнитивного контроля LLM",
+        "project_bullets": [
+            "• Спроектировал и выпустил систему фонового надзора за coding-агентами: вторая модель в реальном "
+            "времени анализирует сессию, выявляет зацикливание или пропущенные шаги и точечно корректирует "
+            "план выполнения задачи.",
+            "• Реализовал механизм кросс-проектного обучения на основе графа знаний и причинно-следственных "
+            "паттернов из прошлых сессий, что ускоряет решение сложных технических задач.",
+        ],
         "lbl_edu": ["ОБРАЗОВАНИЕ"],
         "edu_school": "Томский государственный университет",
         "edu_deg": "Бакалавр \u2022 Программная инженерия \u2022 2022 - 2026",
@@ -289,22 +327,6 @@ CONTENT = {
         ],
     },
 }
-
-
-def wrap_plain(text, font, size, max_w):
-    words = text.split(" ")
-    lines = []
-    cur = ""
-    for w in words:
-        trial = w if not cur else cur + " " + w
-        if pdfmetrics.stringWidth(trial, font, size) <= max_w or not cur:
-            cur = trial
-        else:
-            lines.append(cur)
-            cur = w
-    if cur:
-        lines.append(cur)
-    return lines
 
 
 def wrap_segments(segments, size, max_w):
@@ -374,6 +396,15 @@ def draw_rich_lines(c, x, y, lines, size, lead):
     return last_baseline
 
 
+def finish_page(c, lang, page, last_y):
+    if last_y < 60:
+        raise RuntimeError(f"[{lang}] page {page} overflows: last baseline {last_y:.2f} pt")
+    c.setFillColorRGB(*MUTED)
+    c.setFont("LS", 9.5)
+    c.drawRightString(RIGHT_X, 36, f"{page} / 2")
+    c.showPage()
+
+
 def build(lang, outdir):
     d = CONTENT[lang]
     out_path = os.path.join(outdir, d["file"])
@@ -435,26 +466,6 @@ def build(lang, outdir):
     y_rule = last_y - bot_pad
     draw_rule(c, y_rule)
 
-    # ---- Skills ----
-    y = y_rule - top_pad
-    draw_label(c, y, d["lbl_skills"])
-    last_y = y
-    for i, (lbl, txt) in enumerate(d["skills"]):
-        if i:
-            y = last_y - lead - item_gap
-        lines = wrap_segments([(lbl, "LSB", INK, None), (" " + txt, "LS", INK, None)], sz, col_w)
-        last_y = draw_rich_lines(c, col_x, y, lines, sz, lead)
-    y_rule = last_y - bot_pad
-    draw_rule(c, y_rule)
-
-    # ---- Languages ----
-    y = y_rule - top_pad
-    draw_label(c, y, d["lbl_lang"])
-    lines = wrap_segments([(d["lang"], "LS", INK, None)], sz, col_w)
-    last_y = draw_rich_lines(c, col_x, y, lines, sz, lead)
-    y_rule = last_y - bot_pad
-    draw_rule(c, y_rule)
-
     # ---- Experience ----
     y = y_rule - top_pad
     draw_label(c, y, d["lbl_exp"])
@@ -473,8 +484,9 @@ def build(lang, outdir):
         c.drawString(LM, y, date_str)
         if dur_str:
             c.setFillColorRGB(*MUTED)
-            c.setFont("LS", min(9.5, sz))
-            c.drawString(LM, y - lead, dur_str)
+            c.setFont("LS", 9.5)
+            for line_index, line in enumerate(dur_str.splitlines(), start=1):
+                c.drawString(LM, y - line_index * 13, line)
 
         title_segs = [(role, "LSB", INK, None)]
         if org:
@@ -487,6 +499,52 @@ def build(lang, outdir):
             b_lines = wrap_segments([(b, "LS", INK, None)], sz, col_w)
             last_y = draw_rich_lines(c, col_x, by, b_lines, sz, lead)
 
+    finish_page(c, lang, 1, last_y)
+
+    # ---- Continuation header ----
+    c.setFillColorRGB(*INK)
+    c.setFont("LSB", 14)
+    c.drawString(LM, H - 44, d["name"])
+    c.setFont("LS", 10)
+    c.drawRightString(RIGHT_X, H - 44, d["email"])
+    email_width = pdfmetrics.stringWidth(d["email"], "LS", 10)
+    c.linkURL(f"mailto:{d['email']}", (RIGHT_X - email_width, H - 47, RIGHT_X, H - 34))
+    y_rule = H - 54
+    draw_rule(c, y_rule)
+
+    # ---- Projects ----
+    y = y_rule - top_pad
+    draw_label(c, y, d["lbl_proj"])
+    project_title = [(d["project_title"], "LSB", INK, None)]
+    last_y = draw_rich_lines(c, col_x, y, wrap_segments(project_title, sz, col_w), sz, lead)
+    if lang == "en":
+        platforms = [("(macOS, Linux — aethyros.com)", "LS", MUTED, "https://aethyros.com/")]
+    else:
+        platforms = [("(macOS, Linux)", "LS", MUTED, None)]
+    last_y = draw_rich_lines(c, col_x, last_y - lead, wrap_segments(platforms, sz, col_w), sz, lead)
+    for bullet in d["project_bullets"]:
+        lines = wrap_segments([(bullet, "LS", INK, None)], sz, col_w)
+        last_y = draw_rich_lines(c, col_x, last_y - lead - item_gap, lines, sz, lead)
+    y_rule = last_y - bot_pad
+    draw_rule(c, y_rule)
+
+    # ---- Skills ----
+    y = y_rule - top_pad
+    draw_label(c, y, d["lbl_skills"])
+    last_y = y
+    for i, (lbl, txt) in enumerate(d["skills"]):
+        if i:
+            y = last_y - lead - item_gap
+        lines = wrap_segments([(lbl, "LSB", INK, None), (" " + txt, "LS", INK, None)], sz, col_w)
+        last_y = draw_rich_lines(c, col_x, y, lines, sz, lead)
+    y_rule = last_y - bot_pad
+    draw_rule(c, y_rule)
+
+    # ---- Languages ----
+    y = y_rule - top_pad
+    draw_label(c, y, d["lbl_lang"])
+    lines = wrap_segments([(d["lang"], "LS", INK, None)], sz, col_w)
+    last_y = draw_rich_lines(c, col_x, y, lines, sz, lead)
     y_rule = last_y - bot_pad
     draw_rule(c, y_rule)
 
@@ -546,12 +604,9 @@ def build(lang, outdir):
             ]
             last_y = draw_rich_lines(c, col_x, last_y - lead - item_gap, wrap_segments(b_segs, sz, col_w), sz, lead)
 
-    print(f"[{lang}] final baseline y = {last_y:.2f} pt (bottom margin >= {last_y:.2f} pt) -> {out_path}")
-    if last_y < 24.0:
-        raise RuntimeError(f"[{lang}] overflowed 1-page bottom margin: last_y={last_y:.2f}")
-
-    c.showPage()
+    finish_page(c, lang, 2, last_y)
     c.save()
+    print(f"[{lang}] wrote {out_path}")
     return out_path
 
 

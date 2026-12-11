@@ -48,6 +48,14 @@ languages:
       experience:
         enable: true
         items:
+          - company: "Alice (ранее ActiveFence)"
+            jobs:
+              - name: "Специалист по Red Team в области безопасности ИИ"
+                date: "дек. 2026 - н. в."
+                duration: "Полная занятость · Удалённо"
+                content: |
+                  - Провожу комплексные симуляции угроз и тестирование на проникновение для систем ИИ и больших языковых моделей (LLM).
+                  - Вместе с другими командами выявляю уязвимости в ИИ-агентах и совершенствую практики безопасности.
           - company: "Национальный исследовательский Томский государственный университет"
             companyUrl: "https://www.tsu.ru"
             jobs:
@@ -353,6 +361,14 @@ params:
     enable: true
     # title: "Custom Name"
     items:
+      - company: "Alice (formerly ActiveFence)"
+        jobs:
+          - name: "AI Security Red Teaming Specialist"
+            date: "Dec 2026 - Present"
+            duration: "Full-time · Remote"
+            content: |
+              - Conduct full-scope threat simulations and penetration tests of AI systems and large language models (LLMs).
+              - Work with cross-functional teams to identify vulnerabilities in AI agents and strengthen security practices.
       - company: "National Research Tomsk State University"
         companyUrl: "https://www.tsu.ru"
         jobs:
