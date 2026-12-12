@@ -10,7 +10,7 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Mahmoud Ouf",
-  "jobTitle": "{{ if eq .Site.Language.Lang "ru" }}Junior специалист по анализу защищённости (пентест){{ else }}Application Security & Offensive Security Engineer{{ end }}",
+  "jobTitle": "{{ .Site.Params.hero.subtitle }}",
   "url": "https://mahmoudouf.com/",
   "image": "https://mahmoudouf.com/images/me-avatar.png",
   "description": "{{ .Site.Params.description | plainify }}",

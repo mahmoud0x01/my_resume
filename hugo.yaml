@@ -1,6 +1,6 @@
 baseURL: "https://mahmoudouf.com/"
 languageCode: "en-us"
-title: "Mahmoud Ouf — Application Security & Offensive Security Engineer | B.Sc. Software Engineering"
+title: "Mahmoud Ouf — Penetration Tester | Application Security Engineer | Red Teamer"
 theme: hugo-profile
 
 defaultContentLanguage: en
@@ -11,21 +11,21 @@ languages:
     languageName: English
     languageCode: en-us
     weight: 1
-    title: "Mahmoud Ouf — Application Security & Offensive Security Engineer | B.Sc. Software Engineering"
+    title: "Mahmoud Ouf — Penetration Tester | Application Security Engineer | Red Teamer"
     params:
-      description: "Application Security & Offensive Security Engineer | B.Sc. Software Engineering — penetration testing, bug bounty, responsible disclosure, security research"
+      description: "Penetration Tester | Application Security Engineer | Red Teamer — penetration testing, bug bounty, responsible disclosure, security research"
       keywords: "application security, offensive security, security engineering, junior penetration tester, penetration testing, soc analyst, siem, elk stack, splunk, incident response, cloud security, aws iam, scout suite, prowler, digital forensics, threat hunting, sigma, yara, mitre attack, responsible disclosure, security research, bug bounty, Hall of Fame, Bastion CTF, software engineering, AppArmor RCE, CSRF OAuth, Verisign, Linux Windows AD"
   ru:
     languageName: Русский
     languageCode: ru
     weight: 2
-    title: "Махмуд Оуф — Junior специалист по анализу защищённости (пентест) | Бакалавр программной инженерии"
+    title: "Махмуд Оуф — Пентестер / Application Security Engineer (AppSec / Red Team)"
     params:
-      description: "Junior специалист по анализу защищённости (пентест) — тестирование на проникновение, баг-баунти, ответственное раскрытие, исследования безопасности"
+      description: "Пентестер / Application Security Engineer (AppSec / Red Team) — тестирование на проникновение, баг-баунти, ответственное раскрытие, исследования безопасности"
       keywords: "прикладная безопасность, наступательная безопасность, инженерия безопасности, тестирование на проникновение, soc аналитик, siem, elk stack, splunk, реагирование на инциденты, облачная безопасность, aws iam, цифровая криминалистика, поиск угроз, sigma, yara, mitre attack, ответственное раскрытие, исследование безопасности, баг-баунти, Hall of Fame, Bastion CTF, AppArmor RCE, CSRF OAuth, Verisign, Linux Windows AD"
       hero:
         title: "Махмуд Оуф"
-        subtitle: "Junior специалист по анализу защищённости (пентест) | Бакалавр программной инженерии"
+        subtitle: "Пентестер / Application Security Engineer (AppSec / Red Team)"
         supportingAreas: "Web/API Security · Network Assessment · Linux & Systems"
         content: "Инженер по прикладной безопасности с бэкграундом в программной инженерии и Linux-системах, фокус на безопасности веб/API, сетевой оценке, исследовании уязвимостей и понимании того, как ломаются реальные системы."
       about:
@@ -168,8 +168,8 @@ Menus:
     #   weight: 2
 
 params:
-  title: "Mahmoud Ouf — Application Security & Offensive Security Engineer | B.Sc. Software Engineering"
-  description: "Application Security & Offensive Security Engineer | B.Sc. Software Engineering — penetration testing, bug bounty, responsible disclosure, security research"
+  title: "Mahmoud Ouf — Penetration Tester | Application Security Engineer | Red Teamer"
+  description: "Penetration Tester | Application Security Engineer | Red Teamer — penetration testing, bug bounty, responsible disclosure, security research"
   keywords: "application security, offensive security, security engineering, junior penetration tester, penetration testing, soc analyst, siem, elk stack, splunk, incident response, cloud security, aws iam, scout suite, prowler, digital forensics, threat hunting, sigma, yara, mitre attack, responsible disclosure, security research, bug bounty, Hall of Fame, Bastion CTF, software engineering, AppArmor RCE, CSRF OAuth, Verisign, Linux Windows AD"
   # staticPath: ""  # The path to serve the static files from
   favicon: "/fav.png"
@@ -244,7 +244,7 @@ params:
   hero:
     enable: true
     title: "Mahmoud Ouf"
-    subtitle: "Application Security & Offensive Security Engineer | B.Sc. Software Engineering"
+    subtitle: "Penetration Tester | Application Security Engineer | Red Teamer"
     supportingAreas: "Web/API Security · Network Assessment · Linux & Systems"
     content: "Application security engineer with a software engineering and Linux systems background, focused on web/API security, network assessment, vulnerability research, and understanding how real systems break."
     image: "/images/me-avatar.png"

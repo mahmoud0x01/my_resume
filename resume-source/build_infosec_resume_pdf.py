@@ -58,7 +58,7 @@ CONTENT = {
         "item_gap": 2.5,
         "block_gap": 8.0,
         "name": "Mahmoud Ouf",
-        "headline": "Penetration Tester & Application Security Engineer",
+        "headline": "Penetration Tester | Application Security Engineer | Red Teamer",
         "email": "contact@mahmoudouf.com",
         "lbl_links": ["LINKS"],
         "links": [
@@ -197,7 +197,7 @@ CONTENT = {
         "item_gap": 2.5,
         "block_gap": 8.0,
         "name": "Махмуд Оуф",
-        "headline": "Пентестер и инженер по безопасности приложений",
+        "headline": "Пентестер / Application Security Engineer (AppSec / Red Team)",
         "email": "contact@mahmoudouf.com",
         "lbl_links": ["ССЫЛКИ"],
         "links": [
