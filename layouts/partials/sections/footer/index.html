@@ -12,7 +12,7 @@
                 <a href="{{ $homeURL }}#experience">Experience</a>
                 {{ end }}
                 {{ if .Site.Params.education.enable }}
-                <a href="{{ $homeURL }}#education">Education</a>
+                <a href="{{ $homeURL }}#education">{{ i18n "navEducation" }}</a>
                 {{ end }}
                 {{ if .Site.Params.projects.enable }}
                 <a href="{{ $homeURL }}#projects">Projects</a>

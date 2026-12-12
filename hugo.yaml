@@ -1,6 +1,6 @@
 baseURL: "https://mahmoudouf.com/"
 languageCode: "en-us"
-title: "Mahmoud Ouf — Penetration Tester | Application Security Engineer | Red Teamer"
+title: "Mahmoud Ouf — Penetration Tester | Application Security | AI/LLM Red Teaming"
 theme: hugo-profile
 
 defaultContentLanguage: en
@@ -11,27 +11,27 @@ languages:
     languageName: English
     languageCode: en-us
     weight: 1
-    title: "Mahmoud Ouf — Penetration Tester | Application Security Engineer | Red Teamer"
+    title: "Mahmoud Ouf — Penetration Tester | Application Security | AI/LLM Red Teaming"
     params:
-      description: "Penetration Tester | Application Security Engineer | Red Teamer — penetration testing, bug bounty, responsible disclosure, security research"
+      description: "Penetration Tester | Application Security | AI/LLM Red Teaming — penetration testing, bug bounty, responsible disclosure, security research"
       keywords: "application security, offensive security, security engineering, junior penetration tester, penetration testing, soc analyst, siem, elk stack, splunk, incident response, cloud security, aws iam, scout suite, prowler, digital forensics, threat hunting, sigma, yara, mitre attack, responsible disclosure, security research, bug bounty, Hall of Fame, Bastion CTF, software engineering, AppArmor RCE, CSRF OAuth, Verisign, Linux Windows AD"
   ru:
     languageName: Русский
     languageCode: ru
     weight: 2
-    title: "Махмуд Оуф — Пентестер / Application Security Engineer (AppSec / Red Team)"
+    title: "Махмуд Оуф — Пентестер | Application Security | AI/LLM Red Teaming"
     params:
-      description: "Пентестер / Application Security Engineer (AppSec / Red Team) — тестирование на проникновение, баг-баунти, ответственное раскрытие, исследования безопасности"
+      description: "Пентестер | Application Security | AI/LLM Red Teaming — тестирование на проникновение, баг-баунти, ответственное раскрытие, исследования безопасности"
       keywords: "прикладная безопасность, наступательная безопасность, инженерия безопасности, тестирование на проникновение, soc аналитик, siem, elk stack, splunk, реагирование на инциденты, облачная безопасность, aws iam, цифровая криминалистика, поиск угроз, sigma, yara, mitre attack, ответственное раскрытие, исследование безопасности, баг-баунти, Hall of Fame, Bastion CTF, AppArmor RCE, CSRF OAuth, Verisign, Linux Windows AD"
       hero:
         title: "Махмуд Оуф"
-        subtitle: "Пентестер / Application Security Engineer (AppSec / Red Team)"
+        subtitle: "Пентестер | Application Security | AI/LLM Red Teaming"
         supportingAreas: "Web/API Security · Network Assessment · Linux & Systems"
         content: "Инженер по прикладной безопасности с бэкграундом в программной инженерии и Linux-системах, фокус на безопасности веб/API, сетевой оценке, исследовании уязвимостей и понимании того, как ломаются реальные системы."
       about:
         title: "Обо мне"
         content: |-
-          Выпускник направления «Программная инженерия» и практик наступательной безопасности. Специализируюсь на эксплуатации уязвимостей веб-приложений и API, поиске ошибок в логике приложений и повышении привилегий. Получил 20+ упоминаний в Bugcrowd Hall of Fame (в том числе от Verisign, DigitalOcean, Pinterest и Dell), вошёл в топ-0,55% на Hack The Box и в топ-5 из 100 участников внутреннего CTF Bastion Security по пентесту и повышению привилегий.
+          Пентестер и исследователь безопасности со степенью B.Sc. в области программной инженерии. С 2018 года занимаюсь поиском уязвимостей и багхантингом, имею 20+ упоминаний в Bugcrowd Hall of Fame (включая Verisign, DigitalOcean, Pinterest и Dell) и рейтинг топ-0,55% на Hack The Box. Специализируюсь на эксплуатации уязвимостей веб-приложений и API, ошибках бизнес-логики и повышении привилегий. В настоящее время работаю AI Security Red Teaming Specialist в Alice (ранее ActiveFence) — тестирую LLM и автономных ИИ-агентов на устойчивость к атакам.
         toolkitTiers:
           - tier: "CORE"
             description: "Практика в лабах и авторизованных оценках — регулярное применение, включая отчётность"
@@ -168,8 +168,8 @@ Menus:
     #   weight: 2
 
 params:
-  title: "Mahmoud Ouf — Penetration Tester | Application Security Engineer | Red Teamer"
-  description: "Penetration Tester | Application Security Engineer | Red Teamer — penetration testing, bug bounty, responsible disclosure, security research"
+  title: "Mahmoud Ouf — Penetration Tester | Application Security | AI/LLM Red Teaming"
+  description: "Penetration Tester | Application Security | AI/LLM Red Teaming — penetration testing, bug bounty, responsible disclosure, security research"
   keywords: "application security, offensive security, security engineering, junior penetration tester, penetration testing, soc analyst, siem, elk stack, splunk, incident response, cloud security, aws iam, scout suite, prowler, digital forensics, threat hunting, sigma, yara, mitre attack, responsible disclosure, security research, bug bounty, Hall of Fame, Bastion CTF, software engineering, AppArmor RCE, CSRF OAuth, Verisign, Linux Windows AD"
   # staticPath: ""  # The path to serve the static files from
   favicon: "/fav.png"
@@ -244,7 +244,7 @@ params:
   hero:
     enable: true
     title: "Mahmoud Ouf"
-    subtitle: "Penetration Tester | Application Security Engineer | Red Teamer"
+    subtitle: "Penetration Tester | Application Security | AI/LLM Red Teaming"
     supportingAreas: "Web/API Security · Network Assessment · Linux & Systems"
     content: "Application security engineer with a software engineering and Linux systems background, focused on web/API security, network assessment, vulnerability research, and understanding how real systems break."
     image: "/images/me-avatar.png"
@@ -278,7 +278,7 @@ params:
     title: "About Me"
     image: "/images/me-avatar.png"
     content: |-
-      Software Engineering graduate and offensive security practitioner specializing in web and API exploitation, application logic flaws, and privilege escalation. Recognized with 20+ Bugcrowd Hall of Fame acknowledgments (including Verisign, DigitalOcean, Pinterest and Dell), ranked in the Top 0.55% on Hack The Box, and placed Top 5/100 in Bastion Security’s internal pentesting and privilege-escalation CTF.
+      Penetration tester and security researcher with a B.Sc. in Software Engineering and hands-on vulnerability research and bug bounty experience since 2018, backed by 20+ Bugcrowd Hall of Fame recognitions (including Verisign, DigitalOcean, Pinterest, and Dell) and a top 0.55% ranking on Hack The Box. Focused on web and API exploitation, business logic flaws, and privilege escalation. Currently an AI Security Red Teaming Specialist at Alice (formerly ActiveFence), performing adversarial testing of LLMs and autonomous AI agents.
     proofPoints:
       - value: "20+"
         label: "Bug Bounty HoF Acknowledgments"

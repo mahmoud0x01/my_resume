@@ -1,0 +1,18 @@
+{{ if .Site.Params.education.enable }}
+<section id="education" class="recruiter-section" aria-labelledby="education-title">
+  <div class="recruiter-container">
+    <div class="recruiter-section-heading">
+      <h2 id="education-title">{{ i18n "navEducation" }}</h2>
+    </div>
+    <article class="cred-degree-card" aria-labelledby="education-degree">
+      <div class="cred-degree-head">
+        <span class="cred-degree-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+        <h3 id="education-degree">{{ i18n "educationDegree" }}</h3>
+      </div>
+      <p class="cred-degree-school"><a href="https://www.tsu.ru" target="_blank" rel="noopener noreferrer">{{ i18n "educationSchool" }}</a></p>
+      <p class="cred-degree-date">{{ i18n "educationDates" }} · {{ i18n "educationConferred" }}</p>
+      <p class="cred-degree-note">{{ i18n "educationNote" }}</p>
+    </article>
+  </div>
+</section>
+{{ end }}

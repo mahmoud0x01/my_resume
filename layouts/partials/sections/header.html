@@ -67,6 +67,9 @@
                     <li class="nav-item"><a class="nav-link nav-page-link" href="{{ .Site.BaseURL | relLangURL }}#disclosures">{{ i18n "navSecurityFindings" | default "SECURITY FINDINGS" }}</a></li>
                     <li class="nav-item"><a class="nav-link nav-page-link" href="{{ .Site.BaseURL | relLangURL }}#experience">{{ i18n "navExperience" | default "Experience" }}</a></li>
                     <li class="nav-item"><a class="nav-link nav-page-link" href="{{ .Site.BaseURL | relLangURL }}#projects">{{ i18n "navProjects" }}</a></li>
+                    {{ if .Site.Params.education.enable }}
+                    <li class="nav-item"><a class="nav-link nav-page-link" href="{{ .Site.BaseURL | relLangURL }}#education">{{ i18n "navEducation" }}</a></li>
+                    {{ end }}
                     <li class="nav-item"><a class="nav-link nav-page-link" href="{{ .Site.BaseURL | relLangURL }}#credentials">{{ i18n "navCredentials" | default "Credentials" }}</a></li>
                     <li class="nav-item"><a class="nav-link nav-page-link" href="{{ .Site.BaseURL | relLangURL }}#writing">{{ i18n "navResearch" | default "Research" }}</a></li>
                     <li class="nav-item"><a class="nav-link nav-page-link" href="{{ .Site.BaseURL | relLangURL }}#skills-matrix">{{ i18n "navSkills" | default "Skills" }}</a></li>

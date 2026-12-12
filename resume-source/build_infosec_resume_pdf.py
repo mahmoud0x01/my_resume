@@ -58,7 +58,7 @@ CONTENT = {
         "item_gap": 2.5,
         "block_gap": 8.0,
         "name": "Mahmoud Ouf",
-        "headline": "Penetration Tester | Application Security Engineer | Red Teamer",
+        "headline": "Penetration Tester | Application Security | AI/LLM Red Teaming",
         "email": "contact@mahmoudouf.com",
         "lbl_links": ["LINKS"],
         "links": [
@@ -69,11 +69,12 @@ CONTENT = {
         ],
         "lbl_summary": ["SUMMARY"],
         "summary": [
-            "Software Engineering graduate and offensive security practitioner specializing in web and API "
-            "exploitation, application logic flaws, and privilege escalation. Recognized with 20+ Bugcrowd "
-            "Hall of Fame acknowledgments (including Verisign, DigitalOcean, Pinterest and Dell), ranked in "
-            "the Top 0.55% on Hack The Box, and placed Top 5/100 in Bastion Security’s internal pentesting and "
-            "privilege-escalation CTF."
+            "Penetration tester and security researcher with a B.Sc. in Software Engineering and hands-on "
+            "vulnerability research and bug bounty experience since 2018, backed by 20+ Bugcrowd Hall of Fame "
+            "recognitions (including Verisign, DigitalOcean, Pinterest, and Dell) and a top 0.55% ranking on "
+            "Hack The Box. Focused on web and API exploitation, business logic flaws, and privilege escalation. "
+            "Currently an AI Security Red Teaming Specialist at Alice (formerly ActiveFence), performing "
+            "adversarial testing of LLMs and autonomous AI agents."
         ],
         "lbl_skills": ["SKILLS"],
         "skills": [
@@ -197,7 +198,7 @@ CONTENT = {
         "item_gap": 2.5,
         "block_gap": 8.0,
         "name": "Махмуд Оуф",
-        "headline": "Пентестер / Application Security Engineer (AppSec / Red Team)",
+        "headline": "Пентестер | Application Security | AI/LLM Red Teaming",
         "email": "contact@mahmoudouf.com",
         "lbl_links": ["ССЫЛКИ"],
         "links": [
@@ -208,11 +209,12 @@ CONTENT = {
         ],
         "lbl_summary": ["О СЕБЕ"],
         "summary": [
-            "Выпускник направления «Программная инженерия» и практик наступательной безопасности. "
-            "Специализируюсь на эксплуатации уязвимостей веб-приложений и API, поиске ошибок в логике "
-            "приложений и повышении привилегий. Получил 20+ упоминаний в Bugcrowd Hall of Fame (в том числе "
-            "от Verisign, DigitalOcean, Pinterest и Dell), вошёл в топ-0,55% на Hack The Box и в топ-5 из "
-            "100 участников внутреннего CTF Bastion Security по пентесту и повышению привилегий."
+            "Пентестер и исследователь безопасности со степенью B.Sc. в области программной инженерии. "
+            "С 2018 года занимаюсь поиском уязвимостей и багхантингом, имею 20+ упоминаний в Bugcrowd Hall of Fame "
+            "(включая Verisign, DigitalOcean, Pinterest и Dell) и рейтинг топ-0,55% на Hack The Box. "
+            "Специализируюсь на эксплуатации уязвимостей веб-приложений и API, ошибках бизнес-логики и повышении "
+            "привилегий. В настоящее время работаю AI Security Red Teaming Specialist в Alice (ранее ActiveFence) — "
+            "тестирую LLM и автономных ИИ-агентов на устойчивость к атакам."
         ],
         "lbl_skills": ["НАВЫКИ"],
         "skills": [
