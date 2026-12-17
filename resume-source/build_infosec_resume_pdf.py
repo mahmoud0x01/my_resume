@@ -73,8 +73,8 @@ CONTENT = {
             "vulnerability research and bug bounty experience since 2018, backed by 20+ Bugcrowd Hall of Fame "
             "recognitions (including Verisign, DigitalOcean, Pinterest, and Dell) and a top 0.55% ranking on "
             "Hack The Box. Focused on web and API exploitation, business logic flaws, and privilege escalation. "
-            "Currently an AI Security Red Teaming Specialist at Alice (formerly ActiveFence), performing "
-            "adversarial testing of LLMs and autonomous AI agents."
+            "Conducting research in AI security and Red Teaming, performing adversarial testing of large "
+            "language models (LLMs) and autonomous AI agents to identify vulnerabilities and potential attack vectors."
         ],
         "lbl_skills": ["SKILLS"],
         "skills": [
@@ -88,16 +88,6 @@ CONTENT = {
         "lang": "Arabic (Native) \u2022 English (C2, Proficient) \u2022 Russian (C1, Advanced)",
         "lbl_exp": ["EXPERIENCE"],
         "exp": [
-            (
-                "Dec 2026 - Present",
-                "Full-time · Remote",
-                "AI Security Red Teaming Specialist",
-                ", Alice (formerly ActiveFence)",
-                [
-                    "• Conduct full-scope threat simulations and penetration tests of AI systems and large language models (LLMs).",
-                    "• Work with cross-functional teams to identify vulnerabilities in AI agents and strengthen security practices.",
-                ],
-            ),
             (
                 "Feb 2025 - Jun 2026",
                 "(1 yr 4 mos)",
@@ -213,8 +203,9 @@ CONTENT = {
             "С 2018 года занимаюсь поиском уязвимостей и багхантингом, имею 20+ упоминаний в Bugcrowd Hall of Fame "
             "(включая Verisign, DigitalOcean, Pinterest и Dell) и рейтинг топ-0,55% на Hack The Box. "
             "Специализируюсь на эксплуатации уязвимостей веб-приложений и API, ошибках бизнес-логики и повышении "
-            "привилегий. В настоящее время работаю AI Security Red Teaming Specialist в Alice (ранее ActiveFence) — "
-            "тестирую LLM и автономных ИИ-агентов на устойчивость к атакам."
+            "привилегий. Исследование безопасности систем искусственного интеллекта (AI Security Red Teaming), "
+            "проведение атакующих испытаний больших языковых моделей (LLM) и автономных ИИ-агентов с целью "
+            "выявления уязвимостей и потенциальных векторов атак."
         ],
         "lbl_skills": ["НАВЫКИ"],
         "skills": [
@@ -228,16 +219,6 @@ CONTENT = {
         "lang": "Арабский (родной) \u2022 Английский (C2) \u2022 Русский (C1)",
         "lbl_exp": ["ОПЫТ РАБОТЫ"],
         "exp": [
-            (
-                "дек. 2026 - н. в.",
-                "Полная занятость\nУдалённо",
-                "AI Security Red Teaming Specialist / Пентестер AI-систем и LLM",
-                ", Alice (ранее ActiveFence)",
-                [
-                    "• Провожу комплексные симуляции угроз и тестирование на проникновение для систем ИИ и больших языковых моделей (LLM).",
-                    "• Вместе с другими командами выявляю уязвимости в ИИ-агентах и совершенствую практики безопасности.",
-                ],
-            ),
             (
                 "фев. 2025 – июнь 2026",
                 "(1 год 4 мес.)",

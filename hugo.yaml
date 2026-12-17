@@ -31,7 +31,7 @@ languages:
       about:
         title: "Обо мне"
         content: |-
-          Пентестер и исследователь безопасности со степенью B.Sc. в области программной инженерии. С 2018 года занимаюсь поиском уязвимостей и багхантингом, имею 20+ упоминаний в Bugcrowd Hall of Fame (включая Verisign, DigitalOcean, Pinterest и Dell) и рейтинг топ-0,55% на Hack The Box. Специализируюсь на эксплуатации уязвимостей веб-приложений и API, ошибках бизнес-логики и повышении привилегий. В настоящее время работаю AI Security Red Teaming Specialist в Alice (ранее ActiveFence) — тестирую LLM и автономных ИИ-агентов на устойчивость к атакам.
+          Пентестер и исследователь безопасности со степенью B.Sc. в области программной инженерии. С 2018 года занимаюсь поиском уязвимостей и багхантингом, имею 20+ упоминаний в Bugcrowd Hall of Fame (включая Verisign, DigitalOcean, Pinterest и Dell) и рейтинг топ-0,55% на Hack The Box. Специализируюсь на эксплуатации уязвимостей веб-приложений и API, ошибках бизнес-логики и повышении привилегий. Исследование безопасности систем искусственного интеллекта (AI Security Red Teaming), проведение атакующих испытаний больших языковых моделей (LLM) и автономных ИИ-агентов с целью выявления уязвимостей и потенциальных векторов атак.
         toolkitTiers:
           - tier: "CORE"
             description: "Практика в лабах и авторизованных оценках — регулярное применение, включая отчётность"
@@ -48,14 +48,6 @@ languages:
       experience:
         enable: true
         items:
-          - company: "Alice (ранее ActiveFence)"
-            jobs:
-              - name: "AI Security Red Teaming Specialist / Пентестер AI-систем и LLM"
-                date: "дек. 2026 - н. в."
-                duration: "Полная занятость · Удалённо"
-                content: |
-                  - Провожу комплексные симуляции угроз и тестирование на проникновение для систем ИИ и больших языковых моделей (LLM).
-                  - Вместе с другими командами выявляю уязвимости в ИИ-агентах и совершенствую практики безопасности.
           - company: "Национальный исследовательский Томский государственный университет"
             companyUrl: "https://www.tsu.ru"
             jobs:
@@ -278,7 +270,7 @@ params:
     title: "About Me"
     image: "/images/me-avatar.png"
     content: |-
-      Penetration tester and security researcher with a B.Sc. in Software Engineering and hands-on vulnerability research and bug bounty experience since 2018, backed by 20+ Bugcrowd Hall of Fame recognitions (including Verisign, DigitalOcean, Pinterest, and Dell) and a top 0.55% ranking on Hack The Box. Focused on web and API exploitation, business logic flaws, and privilege escalation. Currently an AI Security Red Teaming Specialist at Alice (formerly ActiveFence), performing adversarial testing of LLMs and autonomous AI agents.
+      Penetration tester and security researcher with a B.Sc. in Software Engineering and hands-on vulnerability research and bug bounty experience since 2018, backed by 20+ Bugcrowd Hall of Fame recognitions (including Verisign, DigitalOcean, Pinterest, and Dell) and a top 0.55% ranking on Hack The Box. Focused on web and API exploitation, business logic flaws, and privilege escalation. Conducting research in AI security and Red Teaming, performing adversarial testing of large language models (LLMs) and autonomous AI agents to identify vulnerabilities and potential attack vectors.
     proofPoints:
       - value: "20+"
         label: "Bug Bounty HoF Acknowledgments"
@@ -361,14 +353,6 @@ params:
     enable: true
     # title: "Custom Name"
     items:
-      - company: "Alice (formerly ActiveFence)"
-        jobs:
-          - name: "AI Security Red Teaming Specialist"
-            date: "Dec 2026 - Present"
-            duration: "Full-time · Remote"
-            content: |
-              - Conduct full-scope threat simulations and penetration tests of AI systems and large language models (LLMs).
-              - Work with cross-functional teams to identify vulnerabilities in AI agents and strengthen security practices.
       - company: "National Research Tomsk State University"
         companyUrl: "https://www.tsu.ru"
         jobs:
