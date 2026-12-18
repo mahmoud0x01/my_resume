@@ -15,6 +15,10 @@ aethyrosWebsite: "Project website"
 aethyrosRepository: "GitHub"
 aethyrosPortfolioPDF: "Portfolio PDF"
 
+skillScannerDescription: "I built an open-source Python CLI that reviews AI agent skills offline. It checks Markdown files, archives, and local installations for prompt injection, exposed credentials, and unsafe execution patterns. Findings include the location, severity, and a suggested review action, with Markdown and HTML exports."
+skillScannerScreenshotAlt: "Example AI Skill Scanner HTML report showing severity counts and a prompt injection finding."
+skillScannerRelease: "Download release"
+
 heroTitle: "Mahmoud Ouf"
 heroSubtitle: "Penetration Tester | Application Security | AI/LLM Red Teaming"
 heroSupportingAreas: "Web/API Security · Network Assessment · Linux & Systems"

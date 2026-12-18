@@ -19,6 +19,7 @@ RIGHT_X = W - RM
 INK = (0.066667, 0.066667, 0.066667)
 MUTED = (0.333333, 0.333333, 0.333333)
 RULE = (0.266667, 0.266667, 0.266667)
+SKILL_SCANNER_URL = "https://github.com/mahmoud0x01/ai-skill-scanner"
 
 FONT_CANDIDATES = [
     (
@@ -131,6 +132,9 @@ CONTENT = {
             ),
         ],
         "lbl_proj": ["PROJECTS"],
+        "scanner_title": "AI Skill Scanner — Open-source Python CLI",
+        "scanner_summary": "• Built an offline CLI that flags prompt injection, exposed credentials, and unsafe "
+        "code in AI skill files, archives, and local installations. Exports severity-ranked reports.",
         "project_title": "Aethyros (Open-Source) — Metacognitive Desktop AI Agent & LLM Orchestrator",
         "project_bullets": [
             "• Architected and shipped a cross-platform desktop agent that pairs a primary execution LLM "
@@ -264,6 +268,9 @@ CONTENT = {
             ),
         ],
         "lbl_proj": ["ПРОЕКТЫ"],
+        "scanner_title": "AI Skill Scanner — сканер безопасности на Python",
+        "scanner_summary": "• Разработал офлайн-сканер Markdown-файлов, архивов и установленных навыков ИИ. "
+        "Выявляет инъекции инструкций, раскрытие секретов и небезопасный код. Ранжирует находки по риску.",
         "project_title": "Aethyros (Open-Source) — Десктопный AI-агент для оркестрации и метакогнитивного контроля LLM",
         "project_bullets": [
             "• Спроектировал и выпустил систему фонового надзора за coding-агентами: вторая модель в реальном "
@@ -498,6 +505,13 @@ def build(lang, outdir):
     # ---- Projects ----
     y = y_rule - top_pad
     draw_label(c, y, d["lbl_proj"])
+    scanner_title = [(d["scanner_title"], "LSB", INK, None), (" · ", "LS", MUTED, None),
+                     ("GitHub", "LS", MUTED, SKILL_SCANNER_URL)]
+    last_y = draw_rich_lines(c, col_x, y, wrap_segments(scanner_title, sz, col_w), sz, lead)
+    scanner_summary = wrap_segments([(d["scanner_summary"], "LS", INK, None)], sz, col_w)
+    last_y = draw_rich_lines(c, col_x, last_y - lead - item_gap, scanner_summary, sz, lead)
+
+    y = last_y - lead - block_gap
     project_title = [(d["project_title"], "LSB", INK, None)]
     last_y = draw_rich_lines(c, col_x, y, wrap_segments(project_title, sz, col_w), sz, lead)
     if lang == "en":

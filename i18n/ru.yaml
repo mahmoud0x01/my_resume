@@ -15,6 +15,10 @@ aethyrosWebsite: "Сайт проекта"
 aethyrosRepository: "GitHub"
 aethyrosPortfolioPDF: "Портфолио (PDF, EN)"
 
+skillScannerDescription: "Разработал консольный сканер с открытым кодом на Python для проверки навыков ИИ-агентов. Он работает офлайн и ищет признаки инъекций инструкций, раскрытия секретов и небезопасного запуска кода в Markdown-файлах, архивах и установленных навыках. Для каждой находки сканер указывает её расположение, уровень риска и рекомендации. Отчёты можно сохранить в Markdown и HTML."
+skillScannerScreenshotAlt: "Пример HTML-отчёта AI Skill Scanner со сводкой по уровням риска и находкой об инъекции инструкций."
+skillScannerRelease: "Скачать релиз"
+
 heroTitle: "Махмуд Оуф"
 heroSubtitle: "Пентестер | Application Security | AI/LLM Red Teaming"
 heroSupportingAreas: "Web/API Security · Network Assessment · Linux & Systems"

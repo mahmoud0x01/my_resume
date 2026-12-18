@@ -1,8 +1,9 @@
-#projects {
+#projects,
+#ai-skill-scanner {
     scroll-margin-top: 96px;
 }
 
-.aethyros-project {
+.featured-project {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     align-items: center;
@@ -13,28 +14,32 @@
     background: var(--paper-solid, var(--recruiter-surface));
 }
 
-.aethyros-project h3 {
+.featured-project + .featured-project {
+    margin-block-start: 1.25rem;
+}
+
+.featured-project h3 {
     font-size: clamp(1.7rem, 3vw, 2.45rem);
 }
 
-.aethyros-project p {
+.featured-project p {
     margin-block: 12px 20px;
     color: var(--muted, var(--recruiter-muted));
     line-height: 1.65;
 }
 
-.aethyros-project-links {
+.featured-project-links {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
 }
 
-.aethyros-project-image {
+.featured-project-image {
     display: block;
     border-radius: 12px;
 }
 
-.aethyros-project-image img {
+.featured-project-image img {
     display: block;
     width: 100%;
     height: auto;
@@ -42,7 +47,7 @@
 }
 
 @media (max-width: 760px) {
-    .aethyros-project {
+    .featured-project {
         grid-template-columns: minmax(0, 1fr);
     }
 }
