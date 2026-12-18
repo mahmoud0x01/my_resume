@@ -489,6 +489,19 @@ def build(lang, outdir):
             b_lines = wrap_segments([(b, "LS", INK, None)], sz, col_w)
             last_y = draw_rich_lines(c, col_x, by, b_lines, sz, lead)
 
+    # ---- Skills ----
+    y_rule = last_y - bot_pad
+    draw_rule(c, y_rule)
+    y = y_rule - 12.0
+    draw_label(c, y, d["lbl_skills"])
+    skills_lead = 12.0
+    skills_gap = 1.5
+    for i, (lbl, txt) in enumerate(d["skills"]):
+        if i:
+            y = last_y - skills_lead - skills_gap
+        lines = wrap_segments([(lbl, "LSB", INK, None), (" " + txt, "LS", INK, None)], sz, col_w)
+        last_y = draw_rich_lines(c, col_x, y, lines, sz, skills_lead)
+
     finish_page(c, lang, 1, last_y)
 
     # ---- Continuation header ----
@@ -522,18 +535,6 @@ def build(lang, outdir):
     for bullet in d["project_bullets"]:
         lines = wrap_segments([(bullet, "LS", INK, None)], sz, col_w)
         last_y = draw_rich_lines(c, col_x, last_y - lead - item_gap, lines, sz, lead)
-    y_rule = last_y - bot_pad
-    draw_rule(c, y_rule)
-
-    # ---- Skills ----
-    y = y_rule - top_pad
-    draw_label(c, y, d["lbl_skills"])
-    last_y = y
-    for i, (lbl, txt) in enumerate(d["skills"]):
-        if i:
-            y = last_y - lead - item_gap
-        lines = wrap_segments([(lbl, "LSB", INK, None), (" " + txt, "LS", INK, None)], sz, col_w)
-        last_y = draw_rich_lines(c, col_x, y, lines, sz, lead)
     y_rule = last_y - bot_pad
     draw_rule(c, y_rule)
 
